@@ -3,6 +3,9 @@
 <title>Slipstream · L'app per chi va in moto, da solo o in gruppo</title>
 <meta name="description" content="Navigatore da moto con le curve annunciate a voce, giri di gruppo sulla stessa mappa, eventi, club, sfide e classifiche. Gratis.">
 <meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Slipstream · In moto, da solo o in gruppo">
+<meta property="og:description" content="Le curve annunciate a voce, la crew sulla stessa mappa, raduni, sfide e classifiche. Gratis.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 28 52 52'%3E%3Crect x='28' y='28' width='52' height='52' rx='12' fill='%230a0a0a'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35,37 L52,54 L35,71' stroke='%23E10600'/%3E%3Cpath d='M56,37 L73,54 L56,71' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* niente font esterni, niente immagini, niente script: la pagina pesa pochi KB e si apre subito anche in montagna */
@@ -25,7 +28,7 @@ h1 b{color:var(--red)}
 h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 12px;font-weight:900;font-style:italic}
 .lead{font-size:19px;color:#cfcfcf;max-width:34em}
 .muted{color:var(--muted)}
-section{padding:72px 0;border-top:1px solid var(--line)}
+section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 20px 80px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 10px}
 /* telefono disegnato in CSS al posto di uno screenshot */
@@ -61,6 +64,22 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px}
 footer nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 footer a{color:var(--muted)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* le schermate: tre telefoni in CSS, la mappa è un SVG inline */
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;align-items:start}
+.screens figure{margin:0}.screens figcaption{margin-top:14px}.screens figcaption b{display:block;font-size:18px}
+.screens .phone{width:100%;max-width:280px;padding:0;overflow:hidden;position:relative;aspect-ratio:9/18.5}
+.screens .phone>svg{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;left:10px;right:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:16px;padding:10px 12px}
+.ov.top{top:12px}.ov.bot{bottom:12px}
+.man{display:flex;gap:10px;align-items:center}.man i{width:46px;height:46px;border-radius:13px;background:var(--red);display:grid;place-items:center;flex:none}
+.man i svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.big{font:900 italic 28px/1 system-ui,sans-serif}.sm{font-size:12px;color:var(--muted)}
+.eta{display:flex;justify-content:space-between;align-items:center}
+.pill{position:absolute;top:86px;left:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:999px;padding:4px 10px;font-size:11px;color:#bbb}
+.three{display:flex;text-align:center}.three div{flex:1}.three div+div{border-left:1px solid #2a2a2a}
+.privacy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.privacy div{border-left:3px solid var(--red);padding:4px 0 4px 16px}.privacy b{display:block;font-size:18px;margin-bottom:4px}.privacy p{margin:0;color:#c4c4c4}
+@media (max-width:820px){.screens,.privacy{grid-template-columns:1fr}.screens .phone{max-width:300px;margin:0 auto}.screens figcaption{text-align:center}}
 @media (max-width:820px){
  header nav{display:none}.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
  .hero{padding:40px 20px 56px}section{padding:56px 0}
@@ -69,7 +88,7 @@ footer a{color:var(--muted)}
 <body>
 <header><div class="wrap">
  <a class="brand" href="#" aria-label="Slipstream, inizio pagina"><svg width="28" height="28" viewBox="28 28 52 52" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M35,37 L52,54 L35,71" stroke="#E10600"/><path d="M56,37 L73,54 L56,71" stroke="#fff"/></g></svg><span>SLIP<b>STREAM</b></span></a>
- <nav aria-label="Principale"><a href="#funzioni">Funzioni</a><a href="#gruppo">In gruppo</a><a href="#domande">Domande</a></nav>
+ <nav aria-label="Principale"><a href="#schermate">Schermate</a><a href="#funzioni">Funzioni</a><a href="#gruppo">In gruppo</a><a href="#privacy">Privacy</a><a href="#domande">Domande</a></nav>
  <a class="btn" href="#scarica">Scarica</a>
 </div></header>
 
@@ -90,6 +109,26 @@ footer a{color:var(--muted)}
   <div class="tile"><small>Il tuo rank</small><strong style="color:#ffc94a">Oro III</strong></div>
  </div>
 </div>
+
+<section id="schermate"><div class="wrap">
+ <h2>Tre schermate, una giornata in sella</h2>
+ <p class="lead">Si apre la mattina, si guida senza guardarla, si chiude al bar in cima al passo.</p>
+ <div class="screens">
+  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M150 600 C150 470 120 430 150 360 C185 280 110 250 150 180 C175 135 150 90 165 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="150" cy="430" r="9" fill="#fff" stroke="#e10600" stroke-width="4"/></svg>
+   <div class="ov top"><div class="man"><i><svg viewBox="0 0 24 24"><path d="M7 20V12a4 4 0 0 1 4-4h8"/><path d="m15 4 4 4-4 4"/></svg></i><div><div class="big">300 m</div><div class="sm">Svolta a destra su SP 556</div></div></div></div>
+   <div class="pill">Poi: tornante a sinistra · 1,2 km</div>
+   <div class="ov bot eta"><div><b style="font-size:14px">Passo del Muraglione</b><div class="sm">38 min · 41,6 km</div></div><div style="text-align:right"><div class="big" style="font-size:24px">10:12</div><div class="sm">arrivo</div></div></div>
+  </div><figcaption><b>Navigatore</b><span class="muted">La distanza grande, la manovra dopo già in vista, l'ora d'arrivo a destra.</span></figcaption></figure>
+  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M60 590 C90 450 60 380 120 300 C170 230 230 200 210 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><g font-family="system-ui" font-weight="800" font-size="13" text-anchor="middle"><circle cx="112" cy="310" r="15" fill="#e10600" stroke="#fff" stroke-width="3"/><text x="112" y="315" fill="#fff">G</text><circle cx="160" cy="250" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="160" y="255" fill="#111">M</text><circle cx="85" cy="420" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="85" y="425" fill="#111">L</text></g><g font-family="system-ui" font-size="11" fill="#ddd"><text x="180" y="254">Marco · 62</text><text x="104" y="424">Luca · 48</text></g></svg>
+   <div class="ov top" style="display:flex;gap:8px;align-items:center"><span style="color:#ff8a00;font-weight:800">●</span><span style="font-size:13px">Giro verso il Muraglione · 3 persone</span></div>
+   <div class="ov bot"><div class="sm" style="margin-bottom:6px">Avvisa il gruppo</div><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;white-space:nowrap"><span class="tile" style="margin:0;padding:6px 10px">Sosta benzina</span><span class="tile" style="margin:0;padding:6px 10px">Raggruppiamoci</span><span class="tile" style="margin:0;padding:6px 10px">Pericolo</span></div></div>
+  </div><figcaption><b>Giro di gruppo</b><span class="muted">Tutto il gruppo sulla stessa mappa, con nome e velocità. Un tocco e tutti sanno che ti fermi a fare benzina.</span></figcaption></figure>
+  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M40 500 C70 420 40 380 90 330 C140 280 120 220 170 190 C220 160 200 110 240 70" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="0"/></svg>
+   <div class="ov top three"><div><div class="big">42,6</div><div class="sm">km</div></div><div><div class="big">1:12</div><div class="sm">tempo</div></div><div><div class="big">78</div><div class="sm">km/h</div></div></div>
+   <div class="ov bot"><div class="sm">Piega massima</div><div class="big" style="font-size:22px">41° DX · 38° SX</div></div>
+  </div><figcaption><b>Giro registrato</b><span class="muted">Tre numeri grandi mentre guidi, poi la telemetria: piega, frenate e accelerazioni.</span></figcaption></figure>
+ </div>
+</div></section>
 
 <section id="funzioni"><div class="wrap">
  <h2>Fatta per la moto, non adattata</h2>
@@ -117,6 +156,16 @@ footer a{color:var(--muted)}
   <li><div><b>Vi vedete sulla mappa</b><span class="muted">Chi è avanti, chi è rimasto indietro e a quanti chilometri. Con un tocco avvisi tutti se ti fermi a fare benzina.</span></div></li>
   <li><div><b>Appello all'arrivo</b><span class="muted">All'evento sai chi è arrivato e chi manca. I chilometri vanno in classifica.</span></div></li>
  </ol>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+ <h2>La tua posizione è tua</h2>
+ <p class="lead">Un'app che ti mette sulla mappa deve dirti chiaramente chi ti vede.</p>
+ <div class="privacy">
+  <div><b>Spenta di partenza</b><p>Appena installata, l'app non ti mostra a nessuno. Decidi tu se e quando farti vedere.</p></div>
+  <div><b>Mai sotto casa</b><p>Entro un chilometro e mezzo dalla Casa salvata non compari sulla mappa degli altri.</p></div>
+  <div><b>Solo durante il giro</b><p>Nel giro di gruppo ti vede chi è nel giro. Quando il giro finisce, finisce anche la condivisione.</p></div>
+ </div>
 </div></section>
 
 <section id="domande"><div class="wrap" style="max-width:780px">
