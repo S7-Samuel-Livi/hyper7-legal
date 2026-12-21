@@ -1,24 +1,142 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hyper7 · Hyper7</title><style>
-:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#a8a8a8;--red:#e10600;--card:#161616}
-@media (prefers-color-scheme: light){:root{--bg:#fafafa;--fg:#141414;--muted:#555;--card:#fff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:30px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px;border-left:4px solid var(--red);padding-left:10px}
-p,li{color:var(--fg)}small,.muted{color:var(--muted)}a{color:var(--red)}
-.brand{font-weight:900;letter-spacing:.04em;color:var(--red);text-decoration:none;font-size:22px}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #8884;padding:8px 6px;text-align:left;vertical-align:top}
-nav{margin:24px 0;display:flex;gap:16px;flex-wrap:wrap}
+<title>Slipstream · L'app per chi va in moto, da solo o in gruppo</title>
+<meta name="description" content="Navigatore da moto con le curve annunciate a voce, giri di gruppo sulla stessa mappa, eventi, club, sfide e classifiche. Gratis.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 28 52 52'%3E%3Crect x='28' y='28' width='52' height='52' rx='12' fill='%230a0a0a'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35,37 L52,54 L35,71' stroke='%23E10600'/%3E%3Cpath d='M56,37 L73,54 L56,71' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* niente font esterni, niente immagini, niente script: la pagina pesa pochi KB e si apre subito anche in montagna */
+:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--red:#e10600;--card:#151515;--line:#262626}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:2;background:#0a0a0a;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;letter-spacing:.02em;text-decoration:none;font-size:19px}
+.brand b{color:var(--red)}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
+.btn.ghost{background:none;border:1px solid var(--line)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 20px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+h1 b{color:var(--red)}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 12px;font-weight:900;font-style:italic}
+.lead{font-size:19px;color:#cfcfcf;max-width:34em}
+.muted{color:var(--muted)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 20px 80px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 10px}
+/* telefono disegnato in CSS al posto di uno screenshot */
+.phone{justify-self:center;width:290px;border:10px solid #1d1d1d;border-radius:42px;background:#0d0d0d;padding:18px 16px 22px;box-shadow:0 0 0 1px #2c2c2c}
+.phone .bar{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px}
+.phone h3{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.phone .name{font:900 italic 30px/1.1 system-ui,sans-serif;margin:2px 0}
+.phone .wx{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.tile.hot{background:var(--red);border:0}
+.tile small{display:block;font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.tile strong{font:900 italic 20px/1.2 system-ui,sans-serif}
+.count{font:900 34px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.week{display:flex;gap:6px;margin-top:8px}.week i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 11px system-ui;font-style:normal;color:var(--muted)}
+.week i.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:20px}.card p{margin:0;color:#c4c4c4;font-size:16px}
+.card svg{width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:900 italic 26px/1 system-ui,sans-serif;color:var(--red)}
+.steps b{display:block;font-size:18px}
+.ranks{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ranks span{padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;color:#111}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--red);font-weight:900}details[open] summary::after{content:"–"}
+details p{color:#c4c4c4;margin:10px 0 0}
+details a{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+footer a{color:var(--muted)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:820px){
+ header nav{display:none}.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ .hero{padding:40px 20px 56px}section{padding:56px 0}
+}
 </style></head>
-<body><main>
-<a class="brand" href="index.html">HYPER7</a>
-<h1>Hyper7</h1>
-<p class="muted">Ultimo aggiornamento: 12 novembre 2026</p>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#" aria-label="Slipstream, inizio pagina"><svg width="28" height="28" viewBox="28 28 52 52" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M35,37 L52,54 L35,71" stroke="#E10600"/><path d="M56,37 L73,54 L56,71" stroke="#fff"/></g></svg><span>SLIP<b>STREAM</b></span></a>
+ <nav aria-label="Principale"><a href="#funzioni">Funzioni</a><a href="#gruppo">In gruppo</a><a href="#domande">Domande</a></nav>
+ <a class="btn" href="#scarica">Scarica</a>
+</div></header>
 
-<p>Hyper7 è l'app per chi va in moto e in auto: navigatore, garage, telemetria, chat, forum, eventi e mercatino.</p>
-<p>Qui trovi i documenti legali dell'app.</p>
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Davanti la strada.<br><b>Dietro, la scia.</b></h1>
+  <p class="lead">Il navigatore che ti dice le curve prima di vederle, la tua crew sulla stessa mappa, i raduni della zona e una classifica per vedere chi macina più chilometri.</p>
+  <div class="cta"><a class="btn" href="#scarica">Scarica l'app</a><a class="btn ghost" href="#funzioni">Cosa fa</a></div>
+  <p class="muted">Gratis, per Android e iPhone.</p>
+ </div>
+ <div class="phone" aria-hidden="true">
+  <div class="bar"><span>9:41</span><span>5G</span></div>
+  <h3>Buongiorno,</h3><div class="name">Giulia</div>
+  <div class="wx">14° · sereno · tramonto alle 17:12</div>
+  <div class="tile hot"><small>Prossimo ritrovo</small><strong>Passo del Muraglione</strong><div class="count">01:42:08</div></div>
+  <div class="tile"><small>La tua settimana</small><div class="week"><i class="on">L</i><i>M</i><i class="on">M</i><i>G</i><i>V</i><i class="on">S</i><i>D</i></div></div>
+  <div class="tile"><small>Il tuo rank</small><strong style="color:#ffc94a">Oro III</strong></div>
+ </div>
+</div>
 
-<nav><a href="privacy.html">Privacy</a><a href="termini.html">Termini d'uso</a><a href="eliminazione-dati.html">Eliminare i tuoi dati</a></nav>
-<p class="muted">Contatti: <a href="mailto:hypersevengarage@gmail.com">hypersevengarage@gmail.com</a></p>
-</main></body></html>
+<section id="funzioni"><div class="wrap">
+ <h2>Fatta per la moto, non adattata</h2>
+ <p class="lead">Ogni schermata si legge con un'occhiata e si usa coi guanti.</p>
+ <div class="grid">
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 5-6 8-8s7-1 8-8"/></svg><h3>Le curve, a voce</h3><p>Il copilota annuncia tornanti e curve strette prima che arrivino. Puoi tenere solo autovelox e svolte, o spegnere la voce.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Anche a schermo spento</h3><p>Durante il viaggio il GPS e la voce continuano col telefono in tasca o con un'altra app aperta.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/></svg><h3>Autovelox e segnalazioni</h3><p>Autovelox fissi, Tutor e i controlli segnalati dagli altri motociclisti, confermati o smentiti da chi passa.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><h3>Garage</h3><p>La tua moto con chilometri e scadenze: tagliando, revisione e bollo te li ricorda l'app.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg><h3>Sfide e rank</h3><p>Medaglie per i chilometri, le uscite e gli eventi. Si sale da Rame a Campione.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><h3>Mappe senza rete</h3><p>Scarichi la zona prima di partire e in montagna, senza campo, la mappa c'è lo stesso.</p></div>
+ </div>
+</div></section>
+
+<section id="gruppo"><div class="wrap split">
+ <div>
+  <h2>Si parte insieme, si arriva insieme</h2>
+  <p class="lead">Un giro di gruppo in tre mosse, dal ritrovo al caffè in cima al passo.</p>
+  <div class="ranks" aria-label="I rank, dal primo all'ultimo">
+   <span style="background:#b87333">Rame</span><span style="background:#cd7f32">Bronzo</span><span style="background:#c3cad3">Argento</span><span style="background:#ffc94a">Oro</span><span style="background:#6fd6d1">Platino</span><span style="background:#2ecc71">Smeraldo</span><span style="background:#b18cff">Diamante</span><span style="background:#e10600;color:#fff">Campione</span>
+  </div>
+ </div>
+ <ol class="steps">
+  <li><div><b>Crea il giro dalla chat</b><span class="muted">Scegli la meta, la crew riceve l'invito e con un tocco segue lo stesso percorso.</span></div></li>
+  <li><div><b>Vi vedete sulla mappa</b><span class="muted">Chi è avanti, chi è rimasto indietro e a quanti chilometri. Con un tocco avvisi tutti se ti fermi a fare benzina.</span></div></li>
+  <li><div><b>Appello all'arrivo</b><span class="muted">All'evento sai chi è arrivato e chi manca. I chilometri vanno in classifica.</span></div></li>
+ </ol>
+</div></section>
+
+<section id="domande"><div class="wrap" style="max-width:780px">
+ <h2>Domande</h2>
+ <details><summary>Quanto costa?</summary><p>Niente. L'app è gratuita.</p></details>
+ <details><summary>Chi vede dove sono?</summary><p>All'inizio nessuno. Se scegli di farti vedere, gli altri vedono un punto arrotondato a circa un chilometro e solo per 24 ore. Vicino alla Casa che hai salvato non compari mai. Nei giri di gruppo ti vede chi è nel giro.</p></details>
+ <details><summary>Serve la connessione?</summary><p>Per cercare la meta e calcolare il percorso sì. Le mappe della zona puoi scaricarle prima e usarle senza campo.</p></details>
+ <details><summary>Consuma tanta batteria?</summary><p>Il GPS lavora in secondo piano solo mentre navighi o sei in un giro. Finito il viaggio si ferma.</p></details>
+ <details><summary>Come cancello l'account?</summary><p>Dal profilo dell'app, oppure seguendo <a href="eliminazione-dati.html">questa pagina</a>.</p></details>
+</div></section>
+
+<section id="scarica"><div class="wrap">
+ <h2>In sella</h2>
+ <p class="lead">Slipstream arriva su App Store e Google Play. Per provarla prima, scrivici e ti mandiamo l'invito.</p>
+ <div class="cta"><a class="btn" href="mailto:hypersevengarage@gmail.com?subject=Slipstream%20-%20vorrei%20provarla">Chiedi l'invito</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <nav aria-label="Documenti"><a href="privacy.html">Privacy</a><a href="termini.html">Termini d'uso</a><a href="eliminazione-dati.html">Eliminare i tuoi dati</a><a href="mailto:hypersevengarage@gmail.com">Contatti</a></nav>
+ <span class="muted">© 2026 Slipstream</span>
+</div></footer>
+</body></html>
