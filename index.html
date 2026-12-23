@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SlipStream · L'app per chi va in moto, da solo o in gruppo</title>
-<meta name="description" content="Navigatore da moto con le curve annunciate a voce, giri di gruppo sulla stessa mappa, eventi, club, sfide e classifiche. Gratis.">
+<title>SlipStream · Navigatore, pista e garage per moto e auto</title>
+<meta name="description" content="Navigatore con le curve annunciate a voce, giri di gruppo sulla stessa mappa, cronometro e classifiche dei circuiti, box e garage. Per moto e auto, gratis.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="SlipStream · In moto, da solo o in gruppo">
-<meta property="og:description" content="Le curve annunciate a voce, la crew sulla stessa mappa, raduni, sfide e classifiche. Gratis.">
+<meta property="og:description" content="Le curve annunciate a voce, la crew sulla stessa mappa, i tempi in pista. Per moto e auto, gratis.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 28 52 52'%3E%3Crect x='28' y='28' width='52' height='52' rx='12' fill='%230a0a0a'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35,37 L52,54 L35,71' stroke='%23E10600'/%3E%3Cpath d='M56,37 L73,54 L56,71' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-/* niente font esterni, niente immagini, niente script: la pagina pesa pochi KB e si apre subito anche in montagna */
+/* niente servizi esterni e niente immagini: la pagina pesa pochi KB e si apre subito anche in montagna */
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(rajdhani-bold.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(rajdhani-semibold.woff2) format("woff2")}
 :root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--red:#e10600;--card:#151515;--line:#262626}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -17,15 +19,15 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:2;background:#0a0a0a;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;letter-spacing:.02em;text-decoration:none;font-size:19px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:19px}
 .brand b{color:var(--red)}
 header nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
 header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:var(--fg)}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
 .btn.ghost{background:none;border:1px solid var(--line)}
-h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 20px;font-weight:900;font-style:italic;letter-spacing:-.01em}
+h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 20px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 h1 b{color:var(--red)}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 12px;font-weight:900;font-style:italic}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 12px;font-family:Rajdhani,system-ui,sans-serif;font-weight:700}
 .lead{font-size:19px;color:#cfcfcf;max-width:34em}
 .muted{color:var(--muted)}
 section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
@@ -35,23 +37,19 @@ section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .phone{justify-self:center;width:290px;border:10px solid #1d1d1d;border-radius:42px;background:#0d0d0d;padding:18px 16px 22px;box-shadow:0 0 0 1px #2c2c2c}
 .phone .bar{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px}
 .phone h3{margin:0;font-size:13px;color:var(--muted);font-weight:600}
-.phone .name{font:900 italic 30px/1.1 system-ui,sans-serif;margin:2px 0}
+.phone .name{font:700 30px/1.1 Rajdhani,system-ui,sans-serif;margin:2px 0}
 .phone .wx{font-size:13px;color:var(--muted);margin-bottom:14px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
 .tile.hot{background:var(--red);border:0}
 .tile small{display:block;font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
-.tile strong{font:900 italic 20px/1.2 system-ui,sans-serif}
-.count{font:900 34px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.tile strong{font:700 20px/1.2 Rajdhani,system-ui,sans-serif}
+.count{font:700 34px/1 Rajdhani,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
 .week{display:flex;gap:6px;margin-top:8px}.week i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 11px system-ui;font-style:normal;color:var(--muted)}
 .week i.on{background:var(--red);border-color:var(--red);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{margin:10px 0 6px;font-size:20px}.card p{margin:0;color:#c4c4c4;font-size:16px}
-.card svg{width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s,decimal-leading-zero);font:900 italic 26px/1 system-ui,sans-serif;color:var(--red)}
+.steps li::before{content:counter(s,decimal-leading-zero);font:700 26px/1 Rajdhani,system-ui,sans-serif;color:var(--red)}
 .steps b{display:block;font-size:18px}
 .ranks{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .ranks span{padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;color:#111}
@@ -64,31 +62,58 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px}
 footer nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 footer a{color:var(--muted)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-/* le schermate: tre telefoni in CSS, la mappa è un SVG inline */
-.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;align-items:start}
-.screens figure{margin:0}.screens figcaption{margin-top:14px}.screens figcaption b{display:block;font-size:18px}
-.screens .phone{width:100%;max-width:280px;padding:0;overflow:hidden;position:relative;aspect-ratio:9/18.5}
-.screens .phone>svg{position:absolute;inset:0;width:100%;height:100%}
+::selection{background:var(--red);color:#fff}
+h1,h2{text-wrap:balance}button,input{font:inherit;color:inherit}
+/* schermate: i telefoni sono in CSS, le mappe SVG */
+.tour{display:grid;grid-template-columns:1fr 340px;gap:48px;margin-top:36px;align-items:center}
+.tabs{display:flex;flex-direction:column}
+.tabs button{text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;color:var(--muted)}
+.tabs b{display:block;font:700 24px/1.2 Rajdhani,system-ui,sans-serif;transition:color .2s}.tabs span{display:block;font-size:16px}
+.tabs button:hover b,.tabs [aria-selected=true] b{color:var(--fg)}.tabs [aria-selected=true]{border-color:var(--red);color:#c4c4c4}
+.stage{display:grid;justify-items:center}.stage>div{grid-area:1/1;transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),filter .35s}
+.js .stage>div:not(.on){opacity:0;visibility:hidden;transform:translateX(24px) scale(.97);filter:blur(6px)}
+html:not(.js) .stage>div{grid-area:auto;margin-bottom:28px}
+.stage .phone{width:280px;padding:0;overflow:hidden;position:relative;aspect-ratio:9/18.5}
+.stage .phone>svg{position:absolute;inset:0;width:100%;height:100%}
+.scr{padding:22px 16px}.st{display:block;font:700 24px/1.1 Rajdhani,system-ui,sans-serif;margin-bottom:14px}
+.lapnow{font:700 58px/1 Rajdhani,system-ui,sans-serif;font-variant-numeric:tabular-nums}.dl{font:700 30px/1.1 Rajdhani,system-ui,sans-serif;color:#4ade80}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;color:#bbb}.rw b{color:var(--fg);font-variant-numeric:tabular-nums}
+.ms{background:#222;border-radius:14px;padding:9px 12px;margin:0 28px 8px 0;font-size:14px}.ms.me{background:#8f0400;margin:0 0 8px 28px}.mb{display:block;margin-top:6px;font-weight:700}
+/* il giro */
+.lap{margin-top:32px}.lap>svg{display:block;width:100%}.lap>svg:first-of-type{max-width:860px;margin:12px auto 0}
+.lapbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.lapbar .btn{border:0;cursor:pointer;min-width:104px;justify-content:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{background:none;border:0;padding:12px 18px;cursor:pointer}.seg [aria-pressed=true]{background:#2c2c2c;font-weight:700}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 16px}.read dt{color:var(--muted);font-size:15px}.read dd{margin:0;font:700 clamp(24px,4.4vw,44px)/1.1 Rajdhani,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#chart{height:110px;background:var(--card);border-radius:12px}
+input[type=range]{width:100%;height:32px;margin:6px 0 0;accent-color:var(--red);cursor:pointer}.note{font-size:14px}
+html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #pos,html:not(.js) .find{display:none}
+/* le funzioni */
+.find{margin-top:28px}.find input{width:100%;max-width:460px;background:var(--card);border:1px solid #3a3a3a;border-radius:12px;padding:14px 16px;caret-color:var(--red)}.find input::placeholder{color:#a0a0a0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{background:none;border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:16px}.chips button:hover{border-color:#777}.chips [aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#111;font-weight:700}
+.fg{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}.fg h3{margin:0;font:700 28px/1.1 Rajdhani,system-ui,sans-serif}
+.fg dl{margin:0;columns:2;column-gap:36px}.fg dl div{break-inside:avoid;padding-bottom:18px}.fg dt{font-weight:700}.fg dd{margin:2px 0 0;color:#b8b8b8;font-size:16px}
+[hidden]{display:none!important}#none a{color:var(--fg)}
 .ov{position:absolute;left:10px;right:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:16px;padding:10px 12px}
 .ov.top{top:12px}.ov.bot{bottom:12px}
 .man{display:flex;gap:10px;align-items:center}.man i{width:46px;height:46px;border-radius:13px;background:var(--red);display:grid;place-items:center;flex:none}
 .man i svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.big{font:900 italic 28px/1 system-ui,sans-serif}.sm{font-size:12px;color:var(--muted)}
+.big{font:700 28px/1 Rajdhani,system-ui,sans-serif}.sm{font-size:12px;color:var(--muted)}
 .eta{display:flex;justify-content:space-between;align-items:center}
 .pill{position:absolute;top:86px;left:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:999px;padding:4px 10px;font-size:11px;color:#bbb}
 .three{display:flex;text-align:center}.three div{flex:1}.three div+div{border-left:1px solid #2a2a2a}
 .privacy{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
-.privacy div{border-left:3px solid var(--red);padding:4px 0 4px 16px}.privacy b{display:block;font-size:18px;margin-bottom:4px}.privacy p{margin:0;color:#c4c4c4}
-@media (max-width:820px){.screens,.privacy{grid-template-columns:1fr}.screens .phone{max-width:300px;margin:0 auto}.screens figcaption{text-align:center}}
+.privacy div{border-top:1px solid var(--line);padding:16px 0 0}.privacy b{display:block;font-size:18px;margin-bottom:4px}.privacy p{margin:0;color:#c4c4c4}
+@media (max-width:820px){.privacy{grid-template-columns:1fr}.tour{grid-template-columns:minmax(0,1fr);gap:24px}.tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:20px}.tabs button{padding:10px 0;white-space:nowrap}.tabs span{display:none}.fg{grid-template-columns:1fr;gap:14px}.fg dl{columns:1}}
+@media (max-width:480px){.read{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){
- header nav{display:none}.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+ header nav{display:none}header .btn{margin-left:auto}.hero,.split{grid-template-columns:1fr}
  .hero{padding:40px 20px 56px}section{padding:56px 0}
 }
 </style></head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="#" aria-label="SlipStream, inizio pagina"><svg width="28" height="28" viewBox="28 28 52 52" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M35,37 L52,54 L35,71" stroke="#E10600"/><path d="M56,37 L73,54 L56,71" stroke="#fff"/></g></svg><span>SLIP<b>STREAM</b></span></a>
- <nav aria-label="Principale"><a href="#schermate">Schermate</a><a href="#funzioni">Funzioni</a><a href="#gruppo">In gruppo</a><a href="#privacy">Privacy</a><a href="#domande">Domande</a></nav>
+ <nav aria-label="Principale"><a href="#schermate">Schermate</a><a href="#pista">Pista</a><a href="#funzioni">Funzioni</a><a href="#gruppo">In gruppo</a><a href="#privacy">Privacy</a><a href="#domande">Domande</a></nav>
  <a class="btn" href="#scarica">Scarica</a>
 </div></header>
 
@@ -96,7 +121,7 @@ footer a{color:var(--muted)}
 <div class="wrap hero">
  <div>
   <h1>Davanti la strada.<br><b>Dietro, la scia.</b></h1>
-  <p class="lead">Il navigatore che ti dice le curve prima di vederle, la tua crew sulla stessa mappa, i raduni della zona e una classifica per vedere chi macina più chilometri.</p>
+  <p class="lead">Il navigatore che ti dice le curve prima di vederle, la tua crew sulla stessa mappa e, in pista, tempi, telemetria e classifica del circuito. Per moto e auto.</p>
   <div class="cta"><a class="btn" href="#scarica">Scarica l'app</a><a class="btn ghost" href="#funzioni">Cosa fa</a></div>
   <p class="muted">Gratis, per Android e iPhone.</p>
  </div>
@@ -111,36 +136,113 @@ footer a{color:var(--muted)}
 </div>
 
 <section id="schermate"><div class="wrap">
- <h2>Tre schermate, una giornata in sella</h2>
- <p class="lead">Si apre la mattina, si guida senza guardarla, si chiude al bar in cima al passo.</p>
- <div class="screens">
-  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M150 600 C150 470 120 430 150 360 C185 280 110 250 150 180 C175 135 150 90 165 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="150" cy="430" r="9" fill="#fff" stroke="#e10600" stroke-width="4"/></svg>
+ <h2>Toccala con mano</h2>
+ <p class="lead">Scegli una schermata e guardala sul telefono.</p>
+ <div class="tour"><div class="tabs" role="tablist" aria-label="Schermate dell'app"><button type="button" role="tab" id="t-nav" aria-controls="p-nav" aria-selected="true"><b>Navigatore</b><span>La distanza grande, la manovra dopo già in vista, l’ora d’arrivo a destra.</span></button><button type="button" role="tab" id="t-gruppo" aria-controls="p-gruppo" aria-selected="false" tabindex=-1><b>Giro di gruppo</b><span>Tutto il gruppo sulla stessa mappa. Un tocco e tutti sanno che ti fermi a fare benzina.</span></button><button type="button" role="tab" id="t-pista" aria-controls="p-pista" aria-selected="false" tabindex=-1><b>Pista</b><span>Tempo, distacco e settori in diretta. Viola è il tuo migliore.</span></button><button type="button" role="tab" id="t-giro" aria-controls="p-giro" aria-selected="false" tabindex=-1><b>Giro registrato</b><span>Tre numeri grandi mentre guidi, poi piega, frenate e accelerazioni.</span></button><button type="button" role="tab" id="t-box" aria-controls="p-box" aria-selected="false" tabindex=-1><b>Box</b><span>Pressioni, assetto, coppie e lista: quello che serve prima di entrare.</span></button><button type="button" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex=-1><b>Chat</b><span>Le sessioni si mandano agli amici o al gruppo, e si aprono con i grafici.</span></button></div><div class="stage"><div role="tabpanel" id="p-nav" aria-labelledby="t-nav"><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M150 600 C150 470 120 430 150 360 C185 280 110 250 150 180 C175 135 150 90 165 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="150" cy="430" r="9" fill="#fff" stroke="#e10600" stroke-width="4"/></svg>
    <div class="ov top"><div class="man"><i><svg viewBox="0 0 24 24"><path d="M7 20V12a4 4 0 0 1 4-4h8"/><path d="m15 4 4 4-4 4"/></svg></i><div><div class="big">300 m</div><div class="sm">Svolta a destra su SP 556</div></div></div></div>
    <div class="pill">Poi: tornante a sinistra · 1,2 km</div>
    <div class="ov bot eta"><div><b style="font-size:14px">Passo del Muraglione</b><div class="sm">38 min · 41,6 km</div></div><div style="text-align:right"><div class="big" style="font-size:24px">10:12</div><div class="sm">arrivo</div></div></div>
-  </div><figcaption><b>Navigatore</b><span class="muted">La distanza grande, la manovra dopo già in vista, l'ora d'arrivo a destra.</span></figcaption></figure>
-  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M60 590 C90 450 60 380 120 300 C170 230 230 200 210 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><g font-family="system-ui" font-weight="800" font-size="13" text-anchor="middle"><circle cx="112" cy="310" r="15" fill="#e10600" stroke="#fff" stroke-width="3"/><text x="112" y="315" fill="#fff">G</text><circle cx="160" cy="250" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="160" y="255" fill="#111">M</text><circle cx="85" cy="420" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="85" y="425" fill="#111">L</text></g><g font-family="system-ui" font-size="11" fill="#ddd"><text x="180" y="254">Marco · 62</text><text x="104" y="424">Luca · 48</text></g></svg>
+  </div></div><div role="tabpanel" id="p-gruppo" aria-labelledby="t-gruppo"><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M60 590 C90 450 60 380 120 300 C170 230 230 200 210 -10" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round"/><g font-family="system-ui" font-weight="800" font-size="13" text-anchor="middle"><circle cx="112" cy="310" r="15" fill="#e10600" stroke="#fff" stroke-width="3"/><text x="112" y="315" fill="#fff">G</text><circle cx="160" cy="250" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="160" y="255" fill="#111">M</text><circle cx="85" cy="420" r="15" fill="#ff8a00" stroke="#fff" stroke-width="3"/><text x="85" y="425" fill="#111">L</text></g><g font-family="system-ui" font-size="11" fill="#ddd"><text x="180" y="254">Marco · 62</text><text x="104" y="424">Luca · 48</text></g></svg>
    <div class="ov top" style="display:flex;gap:8px;align-items:center"><span style="color:#ff8a00;font-weight:800">●</span><span style="font-size:13px">Giro verso il Muraglione · 3 persone</span></div>
    <div class="ov bot"><div class="sm" style="margin-bottom:6px">Avvisa il gruppo</div><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;white-space:nowrap"><span class="tile" style="margin:0;padding:6px 10px">Sosta benzina</span><span class="tile" style="margin:0;padding:6px 10px">Raggruppiamoci</span><span class="tile" style="margin:0;padding:6px 10px">Pericolo</span></div></div>
-  </div><figcaption><b>Giro di gruppo</b><span class="muted">Tutto il gruppo sulla stessa mappa, con nome e velocità. Un tocco e tutti sanno che ti fermi a fare benzina.</span></figcaption></figure>
-  <figure><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M40 500 C70 420 40 380 90 330 C140 280 120 220 170 190 C220 160 200 110 240 70" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="0"/></svg>
+  </div></div><div role="tabpanel" id="p-pista" aria-labelledby="t-pista"><div class="phone" aria-hidden="true"><div class="scr"><b class="st">Vallelunga</b><div class="lapnow">1:54,45</div><div class="dl">−1,69</div><div class="three" style="margin:14px 0"><div><div class="big">31,20</div><div class="sm">S1</div></div><div><div class="big" style="color:#c77dff">39,02</div><div class="sm">S2</div></div><div><div class="big">44,23</div><div class="sm">S3</div></div></div><div class="rw"><span>Giro 5</span><b style="color:#c77dff">1:54,45</b></div><div class="rw"><span>Giro 4</span><b>1:56,14</b></div><div class="rw"><span>Giro 3</span><b>1:56,90</b></div><div class="rw"><span>Ideale</span><b style="color:#ffc94a">1:54,02</b></div><div class="rw"><span>Battito</span><b>148 bpm</b></div></div></div></div><div role="tabpanel" id="p-giro" aria-labelledby="t-giro"><div class="phone" aria-hidden="true"><svg viewBox="0 0 280 576" aria-hidden="true"><rect width="280" height="576" fill="#141414"/><g stroke="#232323" stroke-width="10" fill="none"><path d="M-10 140 C80 160 120 120 300 170"/><path d="M60 -10 C70 200 30 330 90 590"/><path d="M-10 420 C90 400 200 470 300 430"/></g><g stroke="#1c1c1c" stroke-width="5" fill="none"><path d="M200 -10 C190 120 240 260 210 590"/><path d="M-10 280 L300 300"/></g><path d="M40 500 C70 420 40 380 90 330 C140 280 120 220 170 190 C220 160 200 110 240 70" stroke="#e10600" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="0"/></svg>
    <div class="ov top three"><div><div class="big">42,6</div><div class="sm">km</div></div><div><div class="big">1:12</div><div class="sm">tempo</div></div><div><div class="big">78</div><div class="sm">km/h</div></div></div>
    <div class="ov bot"><div class="sm">Piega massima</div><div class="big" style="font-size:22px">41° DX · 38° SX</div></div>
-  </div><figcaption><b>Giro registrato</b><span class="muted">Tre numeri grandi mentre guidi, poi la telemetria: piega, frenate e accelerazioni.</span></figcaption></figure>
+  </div></div><div role="tabpanel" id="p-box" aria-labelledby="t-box"><div class="phone" aria-hidden="true"><div class="scr"><b class="st">Box</b><div class="tile hot"><small>Prossimo trackday</small><strong>Vallelunga</strong><div style="font-size:13px;margin-top:2px">fra 8 giorni · 12°</div></div><div class="rw"><span>Pressione anteriore</span><b>2,1 bar</b></div><div class="rw"><span>Pressione posteriore</span><b>1,7 bar</b></div><div class="rw"><span>Precarico</span><b>4 giri</b></div><div class="rw"><span>Perno ruota</span><b>100 Nm</b></div><div class="rw"><span>Lista di preparazione</span><b>9 di 14</b></div></div></div></div><div role="tabpanel" id="p-chat" aria-labelledby="t-chat"><div class="phone" aria-hidden="true"><div class="scr"><b class="st">Crew del sabato</b><div class="ms">Domani Muraglione?</div><div class="ms me">Ci sono. Guarda ieri in pista</div><div class="ms me">Vallelunga · 5 giri<br>migliore 1:54,45<span class="mb">Vedi i grafici</span></div><div class="ms">Due secondi meglio di me</div><div class="ms">Ritrovo alle 8:30 al bar</div></div></div></div></div></div>
+</div></section>
+
+<section id="pista"><div class="wrap">
+ <h2>Rivedi il giro, metro per metro</h2>
+ <p class="lead">Trascina il cursore o premi play. Il punto bianco sei tu, quello viola è il tuo giro migliore.</p>
+ <div class="lap">
+  <div class="lapbar"><button type="button" class="btn" id="play">Play</button>
+   <div class="seg" role="group" aria-label="Mezzo"><button type="button" data-v="moto" aria-pressed="true">Moto</button><button type="button" data-v="auto" aria-pressed="false">Auto</button></div></div>
+  <svg viewBox="-12 -12 324 150" role="img" aria-label="Tracciato di Vallelunga"><path d="M278.2 81.6L275.5 82.0L272.8 82.5L270.1 82.9L267.4 83.3L264.7 83.7L261.9 84.2L259.2 84.6L256.5 85.0L253.8 85.4L251.1 85.9L248.4 86.3L245.7 86.7L242.9 87.1L240.2 87.6L237.5 88.0L234.8 88.4L232.1 88.9L229.4 89.3L226.7 89.8L224.0 90.3L221.3 90.8L218.6 91.2L215.9 91.7L213.1 92.2L210.5 92.7L207.8 93.3L205.1 94.0L202.4 94.6L199.8 95.3L197.2 96.3L194.6 97.2L192.1 98.2L189.5 99.3L187.0 100.3L184.4 101.4L182.0 102.6L179.6 103.9L177.1 105.2L174.7 106.4L172.2 107.7L169.8 108.9L167.4 110.2L164.9 111.5L162.5 112.7L159.9 113.4L157.2 113.0L154.6 112.2L151.9 111.6L149.2 112.0L146.9 113.5L145.1 115.5L143.2 117.6L141.3 119.6L139.5 121.6L137.4 123.4L135.2 124.9L132.5 125.5L129.8 125.9L127.0 126.0L124.3 125.9L121.6 125.7L118.8 125.3L116.2 124.6L113.5 123.8L111.0 122.9L108.5 121.6L106.1 120.3L103.8 118.8L101.5 117.3L99.2 115.8L96.9 114.3L94.6 112.8L92.3 111.3L90.0 109.9L87.5 108.7L85.0 107.6L82.4 106.6L79.8 105.7L77.2 104.8L74.6 104.0L71.9 103.5L69.2 103.0L66.5 102.4L63.8 101.9L61.1 101.3L58.4 100.8L55.7 100.2L53.0 99.7L50.3 99.1L47.7 98.6L45.0 98.0L42.3 97.5L39.6 96.9L36.9 96.4L34.2 95.8L31.5 95.3L28.8 94.7L26.1 94.2L23.4 93.6L20.7 93.1L18.0 92.5L15.3 92.0L12.7 91.4L10.0 90.9L7.3 90.2L4.7 89.2L2.4 87.7L0.9 85.5L0.0 82.9L0.2 80.2L0.7 77.5L1.4 74.9L2.2 72.2L3.0 69.6L3.8 67.0L5.2 64.6L7.0 62.5L9.2 60.9L11.5 59.5L14.2 58.8L16.9 58.7L19.6 58.8L22.4 58.9L25.1 59.0L27.9 59.1L30.6 59.1L33.4 59.2L36.1 59.3L38.9 59.4L41.6 59.2L44.3 59.0L47.0 58.5L49.7 57.9L52.4 57.3L55.0 56.5L57.6 55.5L60.1 54.4L62.6 53.3L65.1 52.2L67.6 51.1L70.2 50.0L72.7 48.9L75.2 47.7L77.7 46.6L80.2 45.5L82.7 44.4L85.2 43.3L87.7 42.2L90.2 41.0L92.7 39.9L95.3 38.8L97.8 37.7L100.3 36.6L102.8 35.5L105.3 34.3L107.8 33.2L110.3 32.1L112.8 31.0L115.3 29.9L117.9 28.8L120.4 27.6L122.9 26.5L125.4 25.4L127.9 24.3L130.4 23.2L132.9 22.1L135.4 20.9L137.9 19.8L140.4 18.7L143.0 17.6L145.5 16.5L148.0 15.4L150.5 14.3L153.0 13.1L155.5 12.0L158.0 10.9L160.5 9.8L163.0 8.7L165.6 7.6L168.1 6.4L170.6 5.3L173.1 4.2L175.6 3.1L178.1 2.0L180.6 0.9L183.2 0.1L186.0 0.0L188.7 0.5L191.1 1.8L193.3 3.4L194.9 5.6L196.3 8.0L196.9 10.7L196.9 13.4L196.3 16.0L195.1 18.5L193.5 20.7L191.3 22.4L188.9 23.7L186.3 24.6L183.7 25.5L181.1 26.4L178.5 27.3L175.9 28.2L173.3 29.1L170.7 30.0L168.1 30.9L165.6 31.8L163.0 32.7L160.4 33.6L157.8 34.5L155.2 35.4L152.6 36.3L150.0 37.2L147.4 38.1L144.8 39.0L142.2 39.9L139.6 40.8L137.0 41.6L134.4 42.5L131.8 43.4L129.2 44.3L126.6 45.2L124.0 46.1L121.4 47.0L118.8 47.9L116.2 48.8L113.9 50.2L112.6 52.6L112.6 55.4L114.2 57.5L116.4 59.1L118.6 60.7L120.9 62.3L123.2 63.8L125.5 65.3L127.8 66.8L130.1 68.2L132.5 69.6L134.9 71.0L137.2 72.4L139.6 73.8L142.0 75.1L144.6 76.1L147.2 77.0L149.9 77.5L152.6 77.6L155.3 77.4L158.0 76.8L160.6 76.0L163.2 74.9L165.7 73.9L168.2 72.8L170.8 71.7L173.3 70.8L175.9 69.8L178.5 68.9L181.1 68.1L183.8 67.4L186.5 66.8L189.2 66.3L191.8 65.7L194.5 65.1L197.3 64.7L200.0 64.3L202.7 63.8L205.4 63.6L208.1 63.9L210.7 64.8L212.7 66.6L214.2 69.0L215.2 71.5L215.1 74.2L214.4 76.9L213.1 79.2L211.0 81.0L208.6 82.3L205.9 82.6L203.1 82.5L200.4 82.3L197.6 82.2L194.9 82.1L192.2 81.9L189.4 81.8L186.7 81.6L183.9 81.5L181.2 81.4L178.4 81.2L175.7 81.5L173.2 82.5L172.1 84.9L172.7 87.5L174.8 89.2L177.5 89.6L180.2 89.4L183.0 89.3L185.7 89.1L188.5 89.0L191.2 88.8L193.9 88.7L196.7 88.5L199.4 88.4L202.2 88.2L204.9 88.0L207.7 87.9L210.4 87.7L213.1 87.0L215.6 86.0L217.7 84.3L219.2 82.0L220.3 79.5L220.7 76.8L221.0 74.1L221.4 71.3L221.9 68.6L222.7 66.0L223.9 63.6L225.8 61.6L228.0 60.0L230.5 58.8L233.1 58.1L235.8 57.7L238.5 57.2L241.2 56.7L243.9 56.2L246.6 55.7L249.4 55.2L252.1 54.8L254.8 54.3L257.5 53.8L260.2 53.3L262.9 52.8L265.6 52.3L268.3 51.9L271.0 51.4L273.7 50.9L276.4 50.4L279.1 49.9L281.8 49.4L284.5 49.0L287.3 49.1L289.9 49.7L292.5 50.8L294.8 52.2L296.9 54.0L298.3 56.3L299.3 58.9L299.9 61.5L300.0 64.2L299.4 66.9L298.4 69.5L297.2 71.9L295.6 74.1L293.6 76.0L291.3 77.5L288.8 78.7L286.2 79.6L283.6 80.3L280.9 81.0Z" fill="none" stroke="#333" stroke-width="7" stroke-linejoin="round"/><path id="done" fill="none" stroke="#e10600" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="pb" r="5" fill="#c77dff"/><circle id="pm" r="5.5" fill="#fff" stroke="#0a0a0a" stroke-width="1.5"/></svg>
+  <dl class="read"><div><dt>Velocità</dt><dd id="v">–</dd></div><div><dt id="ll">Piega</dt><dd id="l">–</dd></div><div><dt>Distacco</dt><dd id="d">–</dd></div><div><dt>Tempo</dt><dd id="t">–</dd></div></dl>
+  <svg id="chart" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><path id="cb" fill="none" stroke="#c77dff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="cm" fill="none" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="cx" stroke="#e10600" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+  <input type="range" id="pos" min="0" max="359" value="96" aria-label="Punto del giro">
+  <p class="muted note">Giro d'esempio. Il tracciato è quello vero, © OpenStreetMap contributors.</p>
  </div>
 </div></section>
 
 <section id="funzioni"><div class="wrap">
- <h2>Fatta per la moto, non adattata</h2>
- <p class="lead">Ogni schermata si legge con un'occhiata e si usa coi guanti.</p>
- <div class="grid">
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-1 5-6 8-8s7-1 8-8"/></svg><h3>Le curve, a voce</h3><p>Il copilota annuncia tornanti e curve strette prima che arrivino. Puoi tenere solo autovelox e svolte, o spegnere la voce.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Anche a schermo spento</h3><p>Durante il viaggio il GPS e la voce continuano col telefono in tasca o con un'altra app aperta.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/></svg><h3>Autovelox e segnalazioni</h3><p>Autovelox fissi, Tutor e i controlli segnalati dagli altri motociclisti, confermati o smentiti da chi passa.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><h3>Garage</h3><p>La tua moto con chilometri e scadenze: tagliando, revisione e bollo te li ricorda l'app.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg><h3>Sfide e rank</h3><p>Medaglie per i chilometri, le uscite e gli eventi. Si sale da Rame a Campione.</p></div>
-  <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><h3>Mappe senza rete</h3><p>Scarichi la zona prima di partire e in montagna, senza campo, la mappa c'è lo stesso.</p></div>
+ <h2>Tutto quello che fa</h2>
+ <p class="lead">Per la moto e per l'auto, su strada e in pista. Cerca quello che ti interessa.</p>
+ <div class="find"><input type="search" id="q" placeholder="Per esempio: autovelox" aria-label="Cerca una funzione" autocomplete="off"><div class="chips" role="group" aria-label="Categoria"><button type="button" aria-pressed="true" data-f="">Tutte</button><button type="button" aria-pressed="false" data-f="Navigatore">Navigatore</button><button type="button" aria-pressed="false" data-f="Strade e circuiti">Strade e circuiti</button><button type="button" aria-pressed="false" data-f="Pista">Pista</button><button type="button" aria-pressed="false" data-f="Telemetria">Telemetria</button><button type="button" aria-pressed="false" data-f="Box e Garage">Box e Garage</button><button type="button" aria-pressed="false" data-f="Persone">Persone</button><button type="button" aria-pressed="false" data-f="Privacy">Privacy</button></div></div>
+ <p class="muted" id="n" aria-live="polite">56 funzioni</p>
+ <div class="feats">
+  <div class="fg" data-g="Navigatore"><h3>Navigatore</h3><dl>
+   <div><dt>Curve annunciate a voce</dt><dd>Il copilota dice tornanti e curve strette prima che arrivino, con verso e grado da 1 a 6.</dd></div>
+   <div><dt>Percorso con più curve</dt><dd>Passa dalle strade divertenti, anche se ci metti di più.</dd></div>
+   <div><dt>Fino a 5 tappe e percorsi alternativi</dt><dd>Eviti autostrade o pedaggi, e per i 50 cc niente autostrade.</dd></div>
+   <div><dt>Traffico e strade chiuse</dt><dd>La stima tiene conto delle code e il percorso gira attorno alle chiusure segnalate.</dd></div>
+   <div><dt>Mappa che si inclina</dt><dd>In guida cambia zoom con la velocità e si avvicina alle svolte. Diventa scura al tramonto e in galleria.</dd></div>
+   <div><dt>Autovelox, Tutor, photored e dossi</dt><dd>Con avviso a voce. In Francia, Svizzera e Germania non si mostrano, perché lì la legge lo vieta.</dd></div>
+   <div><dt>Segnalazioni degli altri</dt><dd>Traffico, incidenti, lavori e controlli, confermati o smentiti da chi passa.</dd></div>
+   <div><dt>Limiti di velocità e tachimetro</dt><dd>Il limite della strada accanto alla tua velocità.</dd></div>
+   <div><dt>Voce a tua scelta</dt><dd>Fra quelle installate sul telefono: tutto, solo l’essenziale o muta. La musica si abbassa, non si ferma.</dd></div>
+   <div><dt>Ricerca di vie, negozi e imprese</dt><dd>Quasi 4 milioni di luoghi in Italia, anche i più piccoli, e i vicini restano in cima.</dd></div>
+   <div><dt>Scrivi o detta la meta</dt><dd>«Portami a Milano senza pedaggi» e il percorso compare.</dd></div>
+   <div><dt>Mappe senza rete</dt><dd>Scarichi una zona fino a 500 km di raggio e ci cerchi anche senza campo.</dd></div>
+   <div><dt>Distributori e colonnine</dt><dd>I prezzi dei carburanti vicini e le colonnine per le elettriche.</dd></div>
+   <div><dt>Android Auto</dt><dd>Mappa, ricerca, tappe e avvisi del gruppo sullo schermo dell’auto.</dd></div>
+   <div><dt>A schermo spento</dt><dd>GPS e voce continuano col telefono in tasca.</dd></div>
+   <div><dt>Ti ricorda dove hai parcheggiato</dt><dd>E tiene Casa, Lavoro e i preferiti solo sul telefono.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Strade e circuiti"><h3>Strade e circuiti</h3><dl>
+   <div><dt>Strade consigliate</dt><dd>Dalle Alpi alla Sicilia, con tracciato, lunghezza e pendenza massima.</dd></div>
+   <div><dt>Gradi di ogni curva</dt><dd>Colorate da strette ad ampie, misurate dall’entrata all’uscita.</dd></div>
+   <div><dt>Autodromi e oltre 140 kartodromi</dt><dd>I più vicini a te, con il percorso a un tocco.</dd></div>
+   <div><dt>Sessioni degli altri</dt><dd>Guardi com’è andata ad amici e a chi ha pubblicato la sua.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Pista"><h3>Pista</h3><dl>
+   <div><dt>Cronometro GPS</dt><dd>Parte da solo al traguardo, con intertempi, giro ideale e distacco in diretta.</dd></div>
+   <div><dt>Confronto fra i giri</dt><dd>Scorri il dito e vedi dove eri tu e dove eri nel giro migliore.</dd></div>
+   <div><dt>Classifica di ogni circuito</dt><dd>Per giro, intertempi e velocità massima, separata fra moto, auto e kart.</dd></div>
+   <div><dt>Circuiti creati da te</dt><dd>Metti traguardo e intertempi, poi li pubblichi per tutti.</dd></div>
+   <div><dt>Salite e prove a tempo</dt><dd>Con partenza e arrivo diversi.</dd></div>
+   <div><dt>GoPro</dt><dd>Si abbina all’app e registra dall’inizio alla fine della sessione.</dd></div>
+   <div><dt>Video con i dati sopra</dt><dd>Velocità, tempi, piega e g: scegli tu cosa mostrare, sul video della GoPro o del telefono.</dd></div>
+   <div><dt>GPS esterno</dt><dd>RaceBox e ricevitori Bluetooth, per tempi più precisi.</dd></div>
+   <div><dt>Battito dallo smartwatch</dt><dd>In diretta dagli orologi che lo trasmettono via Bluetooth, a fine sessione da Salute o Health Connect.</dd></div>
+   <div><dt>Lettore OBD e sensori</dt><dd>Giri motore, gas, temperatura e le schede costruite da te.</dd></div>
+   <div><dt>Esporti i dati</dt><dd>CSV, VBO, NMEA e la tabella dei giri per Excel.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Telemetria"><h3>Telemetria</h3><dl>
+   <div><dt>Piega, frenate, accelerazioni</dt><dd>Dai sensori del telefono. In auto, al posto della piega, le g laterali.</dd></div>
+   <div><dt>Quota e dislivello</dt><dd>Il profilo del giro, con salita e discesa.</dd></div>
+   <div><dt>Sessioni in chat</dt><dd>Le mandi a un amico o a un gruppo, e chi le riceve apre i grafici.</dd></div>
+   <div><dt>File GPX</dt><dd>Per i programmi di montaggio video.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Box e Garage"><h3>Box e Garage</h3><dl>
+   <div><dt>Diario dei turni</dt><dd>Gomme, pressioni e assetto di ogni turno. Il meteo si compila da solo.</dd></div>
+   <div><dt>Assetti e sospensioni</dt><dd>Quello che hai cambiato, e cosa cambiare per ogni problema.</dd></div>
+   <div><dt>Pressioni e coppie di serraggio</dt><dd>Dai documenti ufficiali dei costruttori, per molti modelli.</dd></div>
+   <div><dt>Quaderno delle carburazioni</dt><dd>Per le moto a carburatore: getti e meteo in cui andavano bene.</dd></div>
+   <div><dt>Velocità per marcia</dt><dd>Da gomme, rapporti e giri motore.</dd></div>
+   <div><dt>Trackday, corsi e scuole</dt><dd>Per moto e auto, con il link per iscriverti.</dd></div>
+   <div><dt>Lista di preparazione</dt><dd>Per non dimenticare niente a casa.</dd></div>
+   <div><dt>Scadenze</dt><dd>Fra quanti giorni pagare il bollo e quando scadono revisione, assicurazione e tagliando.</dd></div>
+   <div><dt>Controllo della targa</dt><dd>Assicurazione, classe Euro, furti, revisioni e bollo dai siti ufficiali.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Persone"><h3>Persone</h3><dl>
+   <div><dt>Giro di gruppo</dt><dd>Tutti sulla stessa mappa, con nome e velocità.</dd></div>
+   <div><dt>Avvisi rapidi</dt><dd>Benzina, raggruppiamoci, pericolo, guasto e SOS, letti a voce agli altri.</dd></div>
+   <div><dt>Uscite ed eventi</dt><dd>Private o aperte, con l’appello al ritrovo.</dd></div>
+   <div><dt>Chat e chiamate</dt><dd>Foto, vocali, video, GIF e adesivi, da soli o in gruppo.</dd></div>
+   <div><dt>Club</dt><dd>Chat, bacheca e classifica del club. La spunta blu per quelli verificati.</dd></div>
+   <div><dt>Forum</dt><dd>Entri da solo in quelli dei tuoi mezzi.</dd></div>
+   <div><dt>Mercatino</dt><dd>Annunci di mezzi e ricambi fra utenti.</dd></div>
+   <div><dt>Sfide e rank</dt><dd>Medaglie settimanali e mensili, da Rame a Campione.</dd></div>
+  </dl></div>
+  <div class="fg" data-g="Privacy"><h3>Privacy</h3><dl>
+   <div><dt>Invisibile di partenza</dt><dd>Decidi tu se e quando farti vedere.</dd></div>
+   <div><dt>Mai sotto casa</dt><dd>Entro un chilometro e mezzo dalla Casa salvata non compari.</dd></div>
+   <div><dt>Chat cifrate</dt><dd>Da telefono a telefono.</dd></div>
+   <div><dt>Blocca e segnala</dt><dd>Dal profilo di chiunque.</dd></div>
+  </dl></div>
  </div>
+ <p id="none" hidden>Non c'è ancora. <a href="mailto:hypersevengarage@gmail.com?subject=SlipStream%20-%20idea">Scrivici</a> cosa vorresti.</p>
 </div></section>
 
 <section id="gruppo"><div class="wrap split">
@@ -172,6 +274,9 @@ footer a{color:var(--muted)}
 <section id="domande"><div class="wrap" style="max-width:780px">
  <h2>Domande</h2>
  <details><summary>Quanto costa?</summary><p>Niente. L'app è gratuita.</p></details>
+ <details><summary>Va bene anche per l'auto?</summary><p>Sì. Scegli il mezzo nel Garage e l'app si adatta: percorsi, telemetria con le g laterali, Box, trackday e classifiche separate.</p></details>
+ <details><summary>In pista serve altro oltre al telefono?</summary><p>No. Il GPS del telefono dà i tempi con una precisione di qualche decimo. Per i centesimi colleghi un GPS esterno via Bluetooth.</p></details>
+ <details><summary>Quali smartwatch funzionano?</summary><p>In diretta quelli che trasmettono il battito via Bluetooth. Per gli altri il battito si prende a fine sessione, da Salute su iPhone e da Health Connect su Android.</p></details>
  <details><summary>Chi vede dove sono?</summary><p>All'inizio nessuno. Se scegli di farti vedere, gli altri vedono un punto arrotondato a circa un chilometro e solo per 24 ore. Vicino alla Casa che hai salvato non compari mai. Nei giri di gruppo ti vede chi è nel giro.</p></details>
  <details><summary>Serve la connessione?</summary><p>Per cercare la meta e calcolare il percorso sì. Le mappe della zona puoi scaricarle prima e usarle senza campo.</p></details>
  <details><summary>Consuma tanta batteria?</summary><p>Il GPS lavora in secondo piano solo mentre navighi o sei in un giro. Finito il viaggio si ferma.</p></details>
@@ -189,4 +294,41 @@ footer a{color:var(--muted)}
  <nav aria-label="Documenti"><a href="privacy.html">Privacy</a><a href="termini.html">Termini d'uso</a><a href="eliminazione-dati.html">Eliminare i tuoi dati</a><a href="mailto:hypersevengarage@gmail.com">Contatti</a></nav>
  <span class="muted">© 2026 SlipStream</span>
 </div></footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var $=function(i){return document.getElementById(i)},all=function(q){return [].slice.call(document.querySelectorAll(q))};
+// schermate
+var tabs=all('[role=tab]');
+function show(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).classList.toggle('on',on)});if(f){t.focus({preventScroll:true});var p=t.parentNode;if(p.scrollWidth>p.clientWidth)p.scrollLeft=t.offsetLeft-p.offsetLeft-20}}
+tabs.forEach(function(t,i){t.onclick=function(){show(t,1)};t.onkeydown=function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],1)}}});
+show(tabs[0]);
+// giro: i dati sono 360 punti a distanza uguale; il giro mostrato è quello più lento, il viola il migliore
+var L={"len":4081,"k":[24,16,11,5,2,0,0,0,0,0,0,0,0,-1,-2,-3,-3,-3,-2,-2,-1,-2,-5,-8,-10,-14,-17,-21,-23,-24,-22,-20,-18,-18,-17,-17,-14,-10,-5,-2,4,21,52,89,108,90,30,-53,-128,-165,-154,-104,-34,33,85,115,128,123,107,85,69,61,61,62,62,57,49,37,23,11,0,-10,-20,-28,-34,-37,-37,-35,-33,-30,-25,-19,-12,-5,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,17,41,79,130,180,217,224,204,159,112,78,71,84,110,136,157,161,149,123,91,56,28,9,-1,-8,-16,-24,-33,-39,-43,-44,-44,-41,-37,-29,-21,-12,-5,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,13,35,70,110,150,178,196,198,199,197,199,198,199,195,185,166,137,103,66,35,13,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-4,-23,-66,-137,-222,-297,-332,-315,-252,-169,-92,-41,-17,-11,-11,-9,-10,-14,-27,-43,-62,-81,-96,-103,-103,-94,-77,-56,-33,-14,1,11,17,22,24,24,22,18,15,13,18,33,61,102,149,192,226,245,252,252,252,251,245,223,186,138,89,46,17,3,0,-3,-14,-48,-113,-211,-319,-413,-457,-438,-358,-251,-146,-68,-22,-4,0,0,-1,-4,-15,-36,-69,-110,-152,-181,-188,-168,-128,-72,-12,47,97,136,159,164,148,118,82,49,23,7,1,0,0,0,0,0,0,0,0,0,1,5,18,40,68,98,125,148,163,170,174,176,174,166,156,149,145,140,135,127,112,90,68,49,35],"moto":{"v":[137,141,145,148,152,155,158,161,164,166,169,171,173,176,178,180,182,184,186,187,189,191,192,194,196,197,198,200,201,202,204,205,206,207,203,196,188,181,173,165,156,147,137,126,115,120,125,118,105,93,96,104,110,116,122,111,105,108,114,120,125,130,134,138,142,146,149,153,156,159,162,164,167,169,172,174,176,178,180,182,184,186,188,190,191,193,194,196,197,199,200,201,203,204,203,196,189,182,174,166,157,148,138,128,116,103,89,81,80,84,93,100,107,114,119,114,102,95,94,98,105,111,117,123,128,132,136,140,144,148,151,154,157,160,163,166,168,171,173,175,177,180,182,183,185,187,189,191,192,194,195,197,198,200,201,202,204,205,206,207,208,209,210,211,213,214,214,215,216,217,218,219,220,214,207,200,193,186,178,170,162,153,144,134,123,111,97,89,85,85,85,85,85,85,85,85,88,93,100,107,114,119,124,129,134,138,142,146,149,152,156,159,161,164,167,169,172,174,176,170,161,152,143,133,122,110,96,80,69,65,67,75,86,94,102,109,115,120,125,130,135,139,143,143,133,122,117,118,123,128,133,137,141,145,148,152,155,158,161,163,166,162,153,144,134,123,111,98,86,79,76,75,75,75,75,76,80,87,96,103,110,116,121,126,131,123,111,98,82,67,59,56,57,63,75,86,94,102,109,115,120,126,130,135,133,122,110,97,89,87,92,100,107,113,119,115,102,95,93,98,105,112,118,123,128,132,137,141,144,148,151,155,158,161,163,166,159,150,140,130,119,107,98,94,91,91,90,91,93,95,98,99,101,103,106,112,118,123,128,133],"o":[133,137,140,143,146,149,152,154,157,159,161,163,165,167,169,171,173,175,176,178,180,181,183,185,186,188,189,191,192,194,195,197,198,200,196,189,183,176,168,161,153,144,135,125,113,119,125,117,105,93,96,104,110,116,122,111,105,108,114,120,125,130,134,138,142,146,149,153,156,159,162,164,167,169,172,174,176,178,180,182,184,186,188,190,191,193,194,196,197,199,200,201,203,204,203,196,189,182,174,166,157,148,138,128,116,103,89,81,80,83,92,100,106,112,118,112,100,93,92,95,102,108,113,118,123,127,131,135,138,141,144,147,150,153,155,158,160,162,164,167,169,171,173,175,176,178,180,182,184,185,187,189,191,192,194,196,197,199,201,202,204,205,207,208,210,212,213,215,216,217,218,219,220,214,207,200,193,186,178,170,162,153,144,134,123,111,97,89,85,85,85,85,85,85,85,85,88,93,100,107,114,119,124,129,134,138,142,146,149,152,156,159,161,164,167,169,172,174,176,170,161,152,143,133,122,110,96,80,69,65,67,75,85,93,100,107,113,118,122,127,131,135,138,138,128,117,113,113,118,122,127,131,134,138,141,144,147,150,153,155,158,154,146,137,127,117,106,93,82,76,73,72,72,72,73,74,77,85,93,101,108,114,119,125,130,122,110,97,82,67,59,56,57,63,75,86,94,102,109,115,120,126,130,135,133,122,110,97,89,87,92,100,107,113,119,115,102,95,93,98,105,112,118,123,128,132,137,141,144,148,151,155,158,161,163,166,159,150,140,130,119,107,98,94,91,91,90,91,93,95,97,99,100,101,104,110,116,121,125,129]},"auto":{"v":[126,128,131,133,135,137,139,141,142,144,146,147,149,150,152,153,154,156,157,158,159,160,162,163,164,165,166,167,168,168,169,170,171,172,173,173,174,175,176,169,160,151,141,130,118,121,123,121,108,95,99,103,106,110,113,114,108,111,114,117,120,122,125,127,130,132,134,136,138,140,142,143,145,147,148,150,151,152,154,155,156,158,159,160,161,162,163,164,165,166,167,168,169,170,171,171,172,173,174,170,161,152,142,131,119,106,91,83,82,86,91,96,100,104,107,111,105,98,97,100,104,108,111,114,117,120,123,125,128,130,132,134,136,138,140,142,144,145,147,148,150,151,153,154,155,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,172,173,174,175,175,176,177,177,178,179,179,180,181,181,182,182,183,183,175,166,157,147,137,126,114,100,92,88,87,87,87,87,87,87,88,90,95,99,103,107,110,113,116,119,122,125,127,129,132,134,136,138,140,141,143,145,146,148,149,151,152,146,136,125,112,99,82,71,67,69,76,82,88,93,97,101,105,109,112,115,118,121,123,126,125,120,121,124,126,128,131,133,135,137,139,141,142,144,146,147,149,150,148,137,126,114,100,88,82,78,77,77,77,77,78,82,88,92,97,101,105,108,112,115,118,114,100,84,69,60,57,59,65,72,79,85,90,95,99,103,107,110,113,116,119,113,99,91,89,94,98,102,106,110,113,105,97,96,100,104,108,111,114,117,120,123,125,128,130,132,134,136,138,140,142,144,145,144,134,122,109,101,96,94,93,92,93,95,98,100,102,104,105,109,112,115,118,121,124],"o":[122,125,126,128,130,132,133,135,136,138,139,141,142,143,144,146,147,148,149,150,151,152,154,155,156,157,158,159,160,161,162,163,164,166,167,168,169,170,171,165,157,148,138,128,116,120,122,121,108,95,99,103,106,110,113,114,108,111,114,117,120,122,125,127,130,132,134,136,138,140,142,143,145,147,148,150,151,152,154,155,156,158,159,160,161,162,163,164,165,166,167,168,169,170,171,171,172,173,174,170,161,152,142,131,119,106,91,83,82,86,91,95,99,102,106,109,103,96,94,98,101,104,108,110,113,116,118,120,122,124,126,128,130,132,133,135,137,138,140,141,142,144,145,147,148,149,151,152,153,154,156,157,158,159,161,162,163,164,165,167,168,169,170,171,173,174,175,176,177,178,179,179,180,181,181,182,182,183,183,175,166,157,147,137,126,114,100,92,88,87,87,87,87,87,87,88,90,95,99,103,107,110,113,116,119,122,125,127,129,132,134,136,138,140,141,143,145,146,148,149,151,152,146,136,125,112,99,82,71,67,69,76,81,87,91,95,99,103,106,109,112,114,117,119,121,120,116,116,118,121,123,125,127,128,130,132,134,135,137,138,140,141,143,141,131,120,109,96,84,78,75,74,74,74,75,76,80,85,90,95,99,103,107,110,114,117,113,100,84,69,60,57,59,65,72,79,85,90,95,99,103,107,110,113,116,119,113,99,91,89,94,98,102,106,110,113,105,97,96,100,104,108,111,114,117,120,123,125,128,130,132,134,136,138,140,142,144,145,144,134,122,109,101,96,94,93,92,93,95,98,100,101,103,104,107,110,113,116,118,120]},"xy":[[278.2,81.6],[275.5,82.0],[272.8,82.5],[270.1,82.9],[267.4,83.3],[264.7,83.7],[261.9,84.2],[259.2,84.6],[256.5,85.0],[253.8,85.4],[251.1,85.9],[248.4,86.3],[245.7,86.7],[242.9,87.1],[240.2,87.6],[237.5,88.0],[234.8,88.4],[232.1,88.9],[229.4,89.3],[226.7,89.8],[224.0,90.3],[221.3,90.8],[218.6,91.2],[215.9,91.7],[213.1,92.2],[210.5,92.7],[207.8,93.3],[205.1,94.0],[202.4,94.6],[199.8,95.3],[197.2,96.3],[194.6,97.2],[192.1,98.2],[189.5,99.3],[187.0,100.3],[184.4,101.4],[182.0,102.6],[179.6,103.9],[177.1,105.2],[174.7,106.4],[172.2,107.7],[169.8,108.9],[167.4,110.2],[164.9,111.5],[162.5,112.7],[159.9,113.4],[157.2,113.0],[154.6,112.2],[151.9,111.6],[149.2,112.0],[146.9,113.5],[145.1,115.5],[143.2,117.6],[141.3,119.6],[139.5,121.6],[137.4,123.4],[135.2,124.9],[132.5,125.5],[129.8,125.9],[127.0,126.0],[124.3,125.9],[121.6,125.7],[118.8,125.3],[116.2,124.6],[113.5,123.8],[111.0,122.9],[108.5,121.6],[106.1,120.3],[103.8,118.8],[101.5,117.3],[99.2,115.8],[96.9,114.3],[94.6,112.8],[92.3,111.3],[90.0,109.9],[87.5,108.7],[85.0,107.6],[82.4,106.6],[79.8,105.7],[77.2,104.8],[74.6,104.0],[71.9,103.5],[69.2,103.0],[66.5,102.4],[63.8,101.9],[61.1,101.3],[58.4,100.8],[55.7,100.2],[53.0,99.7],[50.3,99.1],[47.7,98.6],[45.0,98.0],[42.3,97.5],[39.6,96.9],[36.9,96.4],[34.2,95.8],[31.5,95.3],[28.8,94.7],[26.1,94.2],[23.4,93.6],[20.7,93.1],[18.0,92.5],[15.3,92.0],[12.7,91.4],[10.0,90.9],[7.3,90.2],[4.7,89.2],[2.4,87.7],[0.9,85.5],[0.0,82.9],[0.2,80.2],[0.7,77.5],[1.4,74.9],[2.2,72.2],[3.0,69.6],[3.8,67.0],[5.2,64.6],[7.0,62.5],[9.2,60.9],[11.5,59.5],[14.2,58.8],[16.9,58.7],[19.6,58.8],[22.4,58.9],[25.1,59.0],[27.9,59.1],[30.6,59.1],[33.4,59.2],[36.1,59.3],[38.9,59.4],[41.6,59.2],[44.3,59.0],[47.0,58.5],[49.7,57.9],[52.4,57.3],[55.0,56.5],[57.6,55.5],[60.1,54.4],[62.6,53.3],[65.1,52.2],[67.6,51.1],[70.2,50.0],[72.7,48.9],[75.2,47.7],[77.7,46.6],[80.2,45.5],[82.7,44.4],[85.2,43.3],[87.7,42.2],[90.2,41.0],[92.7,39.9],[95.3,38.8],[97.8,37.7],[100.3,36.6],[102.8,35.5],[105.3,34.3],[107.8,33.2],[110.3,32.1],[112.8,31.0],[115.3,29.9],[117.9,28.8],[120.4,27.6],[122.9,26.5],[125.4,25.4],[127.9,24.3],[130.4,23.2],[132.9,22.1],[135.4,20.9],[137.9,19.8],[140.4,18.7],[143.0,17.6],[145.5,16.5],[148.0,15.4],[150.5,14.3],[153.0,13.1],[155.5,12.0],[158.0,10.9],[160.5,9.8],[163.0,8.7],[165.6,7.6],[168.1,6.4],[170.6,5.3],[173.1,4.2],[175.6,3.1],[178.1,2.0],[180.6,0.9],[183.2,0.1],[186.0,0.0],[188.7,0.5],[191.1,1.8],[193.3,3.4],[194.9,5.6],[196.3,8.0],[196.9,10.7],[196.9,13.4],[196.3,16.0],[195.1,18.5],[193.5,20.7],[191.3,22.4],[188.9,23.7],[186.3,24.6],[183.7,25.5],[181.1,26.4],[178.5,27.3],[175.9,28.2],[173.3,29.1],[170.7,30.0],[168.1,30.9],[165.6,31.8],[163.0,32.7],[160.4,33.6],[157.8,34.5],[155.2,35.4],[152.6,36.3],[150.0,37.2],[147.4,38.1],[144.8,39.0],[142.2,39.9],[139.6,40.8],[137.0,41.6],[134.4,42.5],[131.8,43.4],[129.2,44.3],[126.6,45.2],[124.0,46.1],[121.4,47.0],[118.8,47.9],[116.2,48.8],[113.9,50.2],[112.6,52.6],[112.6,55.4],[114.2,57.5],[116.4,59.1],[118.6,60.7],[120.9,62.3],[123.2,63.8],[125.5,65.3],[127.8,66.8],[130.1,68.2],[132.5,69.6],[134.9,71.0],[137.2,72.4],[139.6,73.8],[142.0,75.1],[144.6,76.1],[147.2,77.0],[149.9,77.5],[152.6,77.6],[155.3,77.4],[158.0,76.8],[160.6,76.0],[163.2,74.9],[165.7,73.9],[168.2,72.8],[170.8,71.7],[173.3,70.8],[175.9,69.8],[178.5,68.9],[181.1,68.1],[183.8,67.4],[186.5,66.8],[189.2,66.3],[191.8,65.7],[194.5,65.1],[197.3,64.7],[200.0,64.3],[202.7,63.8],[205.4,63.6],[208.1,63.9],[210.7,64.8],[212.7,66.6],[214.2,69.0],[215.2,71.5],[215.1,74.2],[214.4,76.9],[213.1,79.2],[211.0,81.0],[208.6,82.3],[205.9,82.6],[203.1,82.5],[200.4,82.3],[197.6,82.2],[194.9,82.1],[192.2,81.9],[189.4,81.8],[186.7,81.6],[183.9,81.5],[181.2,81.4],[178.4,81.2],[175.7,81.5],[173.2,82.5],[172.1,84.9],[172.7,87.5],[174.8,89.2],[177.5,89.6],[180.2,89.4],[183.0,89.3],[185.7,89.1],[188.5,89.0],[191.2,88.8],[193.9,88.7],[196.7,88.5],[199.4,88.4],[202.2,88.2],[204.9,88.0],[207.7,87.9],[210.4,87.7],[213.1,87.0],[215.6,86.0],[217.7,84.3],[219.2,82.0],[220.3,79.5],[220.7,76.8],[221.0,74.1],[221.4,71.3],[221.9,68.6],[222.7,66.0],[223.9,63.6],[225.8,61.6],[228.0,60.0],[230.5,58.8],[233.1,58.1],[235.8,57.7],[238.5,57.2],[241.2,56.7],[243.9,56.2],[246.6,55.7],[249.4,55.2],[252.1,54.8],[254.8,54.3],[257.5,53.8],[260.2,53.3],[262.9,52.8],[265.6,52.3],[268.3,51.9],[271.0,51.4],[273.7,50.9],[276.4,50.4],[279.1,49.9],[281.8,49.4],[284.5,49.0],[287.3,49.1],[289.9,49.7],[292.5,50.8],[294.8,52.2],[296.9,54.0],[298.3,56.3],[299.3,58.9],[299.9,61.5],[300.0,64.2],[299.4,66.9],[298.4,69.5],[297.2,71.9],[295.6,74.1],[293.6,76.0],[291.3,77.5],[288.8,78.7],[286.2,79.6],[283.6,80.3],[280.9,81.0]]},N=360,ds=L.len/N,car='moto',T,raf=0,pos=$('pos');
+function times(v){var t=[0];for(var i=0;i<N;i++)t.push(t[i]+ds*3.6/v[i]);return t}
+function line(v){return 'M'+v.map(function(y,i){return i+' '+(88-y*.38).toFixed(1)}).join('L')}
+function clock(s){return Math.floor(s/60)+':'+('0'+(s%60).toFixed(1)).slice(-4).replace('.',',')}
+function pt(c,i){var a=L.xy[Math.floor(i)%N],b=L.xy[(Math.floor(i)+1)%N],f=i%1;c.setAttribute('cx',a[0]+(b[0]-a[0])*f);c.setAttribute('cy',a[1]+(b[1]-a[1])*f)}
+function draw(x){var i=Math.min(N-1,Math.floor(x)),o=L[car].o,t=T.o[i]+(T.o[i+1]-T.o[i])*(x-i),j=0,g=Math.pow(o[i]/3.6,2)*L.k[i]/1e4/9.81,side=Math.abs(g)<.1?'':g>0?' dx':' sx';
+ while(j<N-1&&T.v[j+1]<=t)j++;
+ pt($('pm'),x);pt($('pb'),Math.min(N-.01,j+(t-T.v[j])/(T.v[j+1]-T.v[j])));
+ $('done').setAttribute('d','M'+L.xy.slice(0,i+1).map(function(p){return p.join(' ')}).join('L'));
+ $('v').textContent=o[i]+' km/h';$('l').textContent=(car==='moto'?Math.round(Math.atan(Math.abs(g))*57.3)+'°':Math.abs(g).toFixed(2).replace('.',',')+' g')+side;
+ $('d').textContent='+'+Math.max(0,t-(T.v[i]+(T.v[i+1]-T.v[i])*(x-i))).toFixed(2).replace('.',',');$('t').textContent=clock(t);
+ $('cx').setAttribute('d','M'+x+' 0V90');pos.setAttribute('aria-valuetext',Math.round(x*ds)+' metri, '+o[i]+' chilometri orari')}
+function pick(c){car=c;T={v:times(L[c].v),o:times(L[c].o)};$('cb').setAttribute('d',line(L[c].v));$('cm').setAttribute('d',line(L[c].o));$('ll').textContent=c==='moto'?'Piega':'Curva';
+ all('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===c)});draw(+pos.value)}
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent='Play'}
+pos.step='any';pos.oninput=function(){stop();draw(+pos.value)};
+all('.seg button').forEach(function(b){b.onclick=function(){stop();pick(b.dataset.v)}});
+$('play').onclick=function(){if(raf)return stop();var x=+pos.value>=N-1.5?0:+pos.value,last=0;$('play').textContent='Pausa';
+ raf=requestAnimationFrame(function go(n){if(last)x+=Math.min(.1,(n-last)/1000)*5*L[car].o[Math.floor(x)]/3.6/ds;last=n;if(x>=N-1){pos.value=N-1;draw(N-1);return stop()}pos.value=x;draw(x);raf=requestAnimationFrame(go)})};
+pick('moto');
+// funzioni
+var g='',q=$('q'),flat=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,' ')};
+function filter(){var w=flat(q.value).split(/\s+/).filter(Boolean),n=0;all('.fg').forEach(function(f){var k=0;[].forEach.call(f.querySelectorAll('dl>div'),function(d){var t=flat(f.dataset.g+' '+d.textContent),ok=(!g||g===f.dataset.g)&&w.every(function(x){return t.indexOf(x)>=0});d.hidden=!ok;k+=ok});f.hidden=!k;n+=k});
+ $('n').textContent=n===1?'1 funzione':n+' funzioni';$('none').hidden=n>0}
+q.oninput=filter;all('.chips button').forEach(function(b){b.onclick=function(){g=b.dataset.f;all('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});filter()}});
+})();
+</script>
 </body></html>
