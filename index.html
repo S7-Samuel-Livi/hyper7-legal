@@ -169,7 +169,7 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
  <h2>Tutto quello che fa</h2>
  <p class="lead">Per la moto e per l'auto, su strada e in pista. Cerca quello che ti interessa.</p>
  <div class="find"><input type="search" id="q" placeholder="Per esempio: autovelox" aria-label="Cerca una funzione" autocomplete="off"><div class="chips" role="group" aria-label="Categoria"><button type="button" aria-pressed="true" data-f="">Tutte</button><button type="button" aria-pressed="false" data-f="Navigatore">Navigatore</button><button type="button" aria-pressed="false" data-f="Strade e circuiti">Strade e circuiti</button><button type="button" aria-pressed="false" data-f="Pista">Pista</button><button type="button" aria-pressed="false" data-f="Telemetria">Telemetria</button><button type="button" aria-pressed="false" data-f="Box e Garage">Box e Garage</button><button type="button" aria-pressed="false" data-f="Persone">Persone</button><button type="button" aria-pressed="false" data-f="Privacy">Privacy</button></div></div>
- <p class="muted" id="n" aria-live="polite">56 funzioni</p>
+ <p class="muted" id="n" aria-live="polite">64 funzioni</p>
  <div class="feats">
   <div class="fg" data-g="Navigatore"><h3>Navigatore</h3><dl>
    <div><dt>Curve annunciate a voce</dt><dd>Il copilota dice tornanti e curve strette prima che arrivino, con verso e grado da 1 a 6.</dd></div>
@@ -181,10 +181,13 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
    <div><dt>Segnalazioni degli altri</dt><dd>Traffico, incidenti, lavori e controlli, confermati o smentiti da chi passa.</dd></div>
    <div><dt>Limiti di velocità e tachimetro</dt><dd>Il limite della strada accanto alla tua velocità.</dd></div>
    <div><dt>Voce a tua scelta</dt><dd>Fra quelle installate sul telefono: tutto, solo l’essenziale o muta. La musica si abbassa, non si ferma.</dd></div>
-   <div><dt>Ricerca di vie, negozi e imprese</dt><dd>Quasi 4 milioni di luoghi in Italia, anche i più piccoli, e i vicini restano in cima.</dd></div>
+   <div><dt>Ricerca di vie, negozi e imprese</dt><dd>In tutta l’Unione europea, anche i più piccoli, e i vicini restano in cima.</dd></div>
    <div><dt>Scrivi o detta la meta</dt><dd>«Portami a Milano senza pedaggi» e il percorso compare.</dd></div>
    <div><dt>Mappe senza rete</dt><dd>Scarichi una zona fino a 500 km di raggio e ci cerchi anche senza campo.</dd></div>
-   <div><dt>Distributori e colonnine</dt><dd>I prezzi dei carburanti vicini e le colonnine per le elettriche.</dd></div>
+   <div><dt>Distributori e colonnine</dt><dd>I prezzi dei carburanti vicini in Italia e le colonnine di tutta l’Unione europea.</dd></div>
+   <div><dt>Soste senza fermare la guida</dt><dd>In viaggio cerchi un distributore lungo il percorso o aggiungi una tappa.</dd></div>
+   <div><dt>Percorsi da Google Maps e GPX</dt><dd>Apri un link o un file, lo segui e condividi il tuo.</dd></div>
+   <div><dt>Meteo lungo la strada</dt><dd>Prima di partire guardi che tempo fa nei punti del percorso.</dd></div>
    <div><dt>Android Auto</dt><dd>Mappa, ricerca, tappe e avvisi del gruppo sullo schermo dell’auto.</dd></div>
    <div><dt>A schermo spento</dt><dd>GPS e voce continuano col telefono in tasca.</dd></div>
    <div><dt>Ti ricorda dove hai parcheggiato</dt><dd>E tiene Casa, Lavoro e i preferiti solo sul telefono.</dd></div>
@@ -192,11 +195,11 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   <div class="fg" data-g="Strade e circuiti"><h3>Strade e circuiti</h3><dl>
    <div><dt>Strade consigliate</dt><dd>Dalle Alpi alla Sicilia, con tracciato, lunghezza e pendenza massima.</dd></div>
    <div><dt>Gradi di ogni curva</dt><dd>Colorate da strette ad ampie, misurate dall’entrata all’uscita.</dd></div>
-   <div><dt>Autodromi e oltre 140 kartodromi</dt><dd>I più vicini a te, con il percorso a un tocco.</dd></div>
+   <div><dt>Oltre 300 autodromi e kartodromi</dt><dd>I più vicini a te, con il percorso a un tocco.</dd></div>
    <div><dt>Sessioni degli altri</dt><dd>Guardi com’è andata ad amici e a chi ha pubblicato la sua.</dd></div>
   </dl></div>
   <div class="fg" data-g="Pista"><h3>Pista</h3><dl>
-   <div><dt>Cronometro GPS</dt><dd>Parte da solo al traguardo, con intertempi, giro ideale e distacco in diretta.</dd></div>
+   <div><dt>Cronometro GPS</dt><dd>Parte da solo al traguardo, con intertempi, giro ideale, tempo previsto e distacco in diretta.</dd></div>
    <div><dt>Confronto fra i giri</dt><dd>Scorri il dito e vedi dove eri tu e dove eri nel giro migliore.</dd></div>
    <div><dt>Classifica di ogni circuito</dt><dd>Per giro, intertempi e velocità massima, separata fra moto, auto e kart.</dd></div>
    <div><dt>Sessione condivisa</dt><dd>Un codice agli amici e la classifica fra voi: giro, velocità massima, giro ideale e settori.</dd></div>
@@ -218,19 +221,20 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   </dl></div>
   <div class="fg" data-g="Box e Garage"><h3>Box e Garage</h3><dl>
    <div><dt>Diario dei turni</dt><dd>Gomme, pressioni e assetto di ogni turno. Il meteo si compila da solo.</dd></div>
-   <div><dt>Assetti e sospensioni</dt><dd>Quello che hai cambiato, e cosa cambiare per ogni problema.</dd></div>
+   <div><dt>Assetti e sospensioni</dt><dd>Quello che hai cambiato, e cosa cambiare per ogni problema. Le gomme le scegli da un elenco per marca e modello.</dd></div>
    <div><dt>Pressioni e coppie di serraggio</dt><dd>Dai documenti ufficiali dei costruttori, per molti modelli.</dd></div>
    <div><dt>Quaderno delle carburazioni</dt><dd>Per le moto a carburatore: getti e meteo in cui andavano bene.</dd></div>
    <div><dt>Velocità per marcia</dt><dd>Da gomme, rapporti e giri motore.</dd></div>
    <div><dt>Trackday, corsi e scuole</dt><dd>Per moto e auto, con il link per iscriverti.</dd></div>
    <div><dt>Lista di preparazione</dt><dd>Per non dimenticare niente a casa.</dd></div>
-   <div><dt>Scadenze</dt><dd>Fra quanti giorni pagare il bollo e quando scadono revisione, assicurazione e tagliando.</dd></div>
+   <div><dt>Scadenze e spese</dt><dd>Avvisi 30, 7 e 1 giorno prima di bollo, revisione e assicurazione, più le scadenze che scrivi tu e quanto hai speso.</dd></div>
    <div><dt>Controllo della targa</dt><dd>Assicurazione, classe Euro, furti, revisioni e bollo dai siti ufficiali.</dd></div>
   </dl></div>
   <div class="fg" data-g="Persone"><h3>Persone</h3><dl>
-   <div><dt>Giro di gruppo</dt><dd>Tutti sulla stessa mappa, con nome e velocità.</dd></div>
+   <div><dt>Giro di gruppo</dt><dd>Tutti sulla stessa mappa, con nome e velocità. Chi lo crea sceglie chi apre e chi chiude.</dd></div>
+   <div><dt>Chat di prossimità</dt><dd>Parli e mandi vocali agli amici entro 5 km e, se vuoi, a chi è pubblico entro 500 m o 1 km. Spenta finché non la accendi.</dd></div>
    <div><dt>Avvisi rapidi</dt><dd>Benzina, raggruppiamoci, pericolo, guasto e SOS, letti a voce agli altri.</dd></div>
-   <div><dt>Uscite ed eventi</dt><dd>Private o aperte, con l’appello al ritrovo.</dd></div>
+   <div><dt>Uscite ed eventi</dt><dd>Private o aperte, con l’appello al ritrovo e l’album foto per chi partecipa.</dd></div>
    <div><dt>Chat e chiamate</dt><dd>Foto, vocali, video, GIF e adesivi, da soli o in gruppo.</dd></div>
    <div><dt>Club</dt><dd>Chat, bacheca e classifica del club. La spunta blu per quelli verificati.</dd></div>
    <div><dt>Forum</dt><dd>Entri da solo in quelli dei tuoi mezzi.</dd></div>
@@ -239,8 +243,10 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   </dl></div>
   <div class="fg" data-g="Privacy"><h3>Privacy</h3><dl>
    <div><dt>Invisibile di partenza</dt><dd>Decidi tu se e quando farti vedere.</dd></div>
-   <div><dt>Mai sotto casa</dt><dd>Entro un chilometro e mezzo dalla Casa salvata non compari.</dd></div>
-   <div><dt>Chat cifrate</dt><dd>Da telefono a telefono.</dd></div>
+   <div><dt>Mai sotto casa</dt><dd>Entro un chilometro e mezzo dalla Casa salvata non compari sulla mappa, e nella chat di prossimità ti trovano solo gli amici.</dd></div>
+   <div><dt>Chat cifrate</dt><dd>Da telefono a telefono, tranne quella di prossimità.</dd></div>
+   <div><dt>Foto senza luogo</dt><dd>Da quelle che pubblichi togliamo il punto in cui sono state scattate.</dd></div>
+   <div><dt>Una copia dei tuoi dati</dt><dd>La scarichi quando vuoi.</dd></div>
    <div><dt>Blocca e segnala</dt><dd>Dal profilo di chiunque.</dd></div>
   </dl></div>
  </div>
@@ -279,7 +285,7 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
  <details><summary>Va bene anche per l'auto?</summary><p>Sì. Scegli il mezzo nel Garage e l'app si adatta: percorsi, telemetria con le g laterali, Box, trackday e classifiche separate.</p></details>
  <details><summary>In pista serve altro oltre al telefono?</summary><p>No. Il GPS del telefono dà i tempi con una precisione di qualche decimo. Per i centesimi colleghi un GPS esterno via Bluetooth.</p></details>
  <details><summary>Quali smartwatch funzionano?</summary><p>In diretta quelli che trasmettono il battito via Bluetooth. Per gli altri il battito si prende a fine sessione, da Salute su iPhone e da Health Connect su Android.</p></details>
- <details><summary>Chi vede dove sono?</summary><p>All'inizio nessuno. Se scegli di farti vedere, gli altri vedono un punto arrotondato a circa un chilometro e solo per 24 ore. Vicino alla Casa che hai salvato non compari mai. Nei giri di gruppo ti vede chi è nel giro.</p></details>
+ <details><summary>Chi vede dove sono?</summary><p>All'inizio nessuno. Se scegli di farti vedere, gli altri vedono un punto arrotondato a circa un chilometro e solo per 24 ore. Vicino alla Casa che hai salvato non compari sulla mappa. Nella chat di prossimità, se la accendi, si vede solo a che distanza sei. Nei giri di gruppo ti vede chi è nel giro.</p></details>
  <details><summary>Serve la connessione?</summary><p>Per cercare la meta e calcolare il percorso sì. Le mappe della zona puoi scaricarle prima e usarle senza campo.</p></details>
  <details><summary>Consuma tanta batteria?</summary><p>Il GPS lavora in secondo piano solo mentre navighi o sei in un giro. Finito il viaggio si ferma.</p></details>
  <details><summary>Come cancello l'account?</summary><p>Dal profilo dell'app, oppure seguendo <a href="eliminazione-dati.html">questa pagina</a>.</p></details>
