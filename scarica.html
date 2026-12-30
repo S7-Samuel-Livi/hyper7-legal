@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scarica SlipStream · Android, Windows, Mac e iPhone</title>
+<meta name="description" content="Scarica SlipStream per Android, Windows e Mac, con le istruzioni per installarla.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 28 52 52'%3E%3Crect x='28' y='28' width='52' height='52' rx='12' fill='%230a0a0a'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35,37 L52,54 L35,71' stroke='%23E10600'/%3E%3Cpath d='M56,37 L73,54 L56,71' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(rajdhani-bold.woff2) format("woff2")}
+:root{--bg:#0a0a0a;--fg:#f2f2f2;--muted:#9a9a9a;--red:#e10600;--card:#151515;--line:#262626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+a{color:inherit}.muted{color:var(--muted)}
+.brand{font-family:Rajdhani,system-ui,sans-serif;font-weight:700;font-size:21px;text-decoration:none}.brand b{color:var(--red)}
+h1,h2{font-family:Rajdhani,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,60px);margin:40px 0 12px}h2{font-size:30px}h2+p{margin:4px 0 0;font-size:15px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:32px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px;margin-right:8px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:32px}
+</style></head>
+<body><main>
+<a class="brand" href="index.html">SLIP<b>STREAM</b></a>
+<h1>Scarica SlipStream</h1>
+<p class="muted">Gratis, sempre l'ultima versione. Non è ancora negli store, quindi quando la installi il telefono o il computer può chiederti una conferma.</p>
+<div class="g">
+<section><h2>Android</h2><p class="muted">Android 8 o più recente, 64 bit</p>
+ <p><a class="btn" href="https://github.com/S7-Samuel-Livi/hyper7-legal/releases/latest/download/SlipStream-android.apk">Scarica per Android</a> <span class="muted" data-v="android"></span></p>
+ <ol><li>Apri il file scaricato.</li><li>Se il telefono lo chiede, consenti al browser di installare app sconosciute.</li><li>Premi Installa. Per aggiornarla fai lo stesso: i tuoi dati restano.</li></ol></section>
+<section><h2>iPhone</h2><p class="muted">Non si installa da un link</p>
+ <p><a class="btn" href="mailto:hypersevengarage@gmail.com?subject=SlipStream%20per%20iPhone">Scrivici per iPhone</a></p>
+ <ol><li>Su iPhone non basta scaricare un file.</li><li>Scrivici e ti spieghiamo come averla.</li></ol></section>
+<section><h2>Windows</h2><p class="muted">Windows 10 o 11, 64 bit</p>
+ <p><a class="btn" href="https://github.com/S7-Samuel-Livi/hyper7-legal/releases/latest/download/SlipStream-installa-windows.exe">Scarica per Windows</a> <span class="muted" data-v="pc"></span></p>
+ <ol><li>Apri il file scaricato.</li><li>Se compare "PC protetto da Windows", premi "Ulteriori informazioni" e poi "Esegui comunque".</li><li>Segui i passaggi: non serve essere amministratore.</li></ol></section>
+<section><h2>Mac</h2><p class="muted">macOS 12 o più recente, Apple e Intel</p>
+ <p><a class="btn" href="https://github.com/S7-Samuel-Livi/hyper7-legal/releases/latest/download/SlipStream-installa-mac.dmg">Scarica per Mac</a> <span class="muted" data-v="pc"></span></p>
+ <ol><li>Apri il file e trascina SlipStream in Applicazioni.</li><li>Aprila. Se il Mac la blocca, vai in Impostazioni, "Privacy e sicurezza", e premi "Apri comunque".</li></ol></section>
+</div>
+<p class="muted">Su Windows e Mac trovi mappa e percorsi, chat, eventi, garage e mercatino. Cronometro, telemetria e notifiche restano sul telefono.</p>
+<nav aria-label="Documenti"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini d'uso</a><a href="mailto:hypersevengarage@gmail.com">Contatti</a></nav>
+</main>
+<script>
+// il numero viene dallo stesso file dell'avviso nell'app: non va aggiornato a mano
+fetch('versione.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(v){document.querySelectorAll('[data-v]').forEach(function(e){if(v[e.dataset.v])e.textContent='versione '+v[e.dataset.v]})}).catch(function(){});
+</script>
+</body></html>
