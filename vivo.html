@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viaggio dal vivo · SlipStream</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='28 28 52 52'%3E%3Crect x='28' y='28' width='52' height='52' rx='12' fill='%230a0a0a'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M35,37 L52,54 L35,71' stroke='%23E10600'/%3E%3Cpath d='M56,37 L73,54 L56,71' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(rajdhani-bold.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#0a0a0a;color:#f2f2f2;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+h1{font-size:17px;margin:0;font-weight:600;overflow-wrap:anywhere}
+p{margin:2px 0 0;color:#a8a8a8;font-size:14px}
+#eta{font:700 34px/1 Rajdhani,system-ui,sans-serif;text-align:right;white-space:nowrap}
+#eta small{display:block;font:14px/1.4 system-ui,sans-serif;color:#a8a8a8}
+#map{flex:1;min-height:0;color:#111}
+#map[hidden]{display:none}
+footer{padding:10px 18px;font-size:14px;color:#a8a8a8}footer a{color:#f2f2f2}
+.me{width:22px;height:22px;border-radius:50%;background:#e10600;border:3px solid #fff;box-shadow:0 1px 6px #0008}
+</style></head>
+<body>
+<header aria-live="polite"><div><h1 id="who"></h1><p id="info"></p></div><div id="eta"></div></header>
+<div id="map" role="application" hidden></div>
+<footer><a href="index.html">SlipStream</a> · <span id="foot"></span></footer>
+<script src="maplibre-gl.js"></script>
+<script>
+var it = navigator.language.slice(0, 2) === 'it', T = it ? {
+  wait: 'Apro il viaggio…', to: ' va a ', arrive: 'arrivo', left: ' km da fare', now: 'posizione di adesso', ago: 'posizione di {0} min fa', first: 'Aspetto la prima posizione', over: 'Viaggio finito',
+  gone: 'Il viaggio è finito o il link non vale più.', net: 'Rete assente, riprovo…', foot: 'Navigatore per moto e auto', map: 'Mappa del viaggio', me: 'Posizione', dest: 'Destinazione', day: 'domani '
+} : {
+  wait: 'Opening the trip…', to: ' is going to ', arrive: 'arrival', left: ' km to go', now: 'position right now', ago: 'position {0} min ago', first: 'Waiting for the first position', over: 'Trip over',
+  gone: 'The trip is over or the link is no longer valid.', net: 'No connection, retrying…', foot: 'Navigation for motorbikes and cars', map: 'Trip map', me: 'Position', dest: 'Destination', day: 'tomorrow '
+};
+document.documentElement.lang = it ? 'it' : 'en';
+var $ = function (i) { return document.getElementById(i); }, token = location.hash.slice(1), map, me, flag, moved = false, timer;
+$('foot').textContent = T.foot; $('who').textContent = T.wait; $('map').setAttribute('aria-label', T.map);
+// chiave pubblica: con questa si può solo chiedere un viaggio di cui si ha il codice
+var URL_ = 'https://qrjitevocjhghzzqsncq.supabase.co', KEY = 'sb_publishable_S4kUO6AKdSUMkCB9synKwQ_KsEA1JuX';
+function end() { clearTimeout(timer); token = ''; $('who').textContent = T.over; $('info').textContent = T.gone; $('eta').textContent = ''; $('map').hidden = true; }
+function pin(cls, name) { var e = document.createElement('div'); e.className = cls; e.setAttribute('role', 'img'); e.setAttribute('aria-label', name); return e; }
+function show(t) {
+  $('who').textContent = '@' + t.name + T.to + t.label;
+  var min = Math.round((t.ago || 0) / 60);
+  $('info').textContent = t.pos ? String(t.left_km).replace('.', it ? ',' : '.') + T.left + ' · ' + (min < 2 ? T.now : T.ago.replace('{0}', min)) : T.first;
+  $('eta').textContent = '';
+  if (t.arrive_at) {
+    var d = new Date(t.arrive_at), s = document.createElement('small');
+    $('eta').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    s.textContent = (d.getDate() !== new Date().getDate() ? T.day : '') + T.arrive; $('eta').appendChild(s);
+  }
+  var dest = [t.dest[1], t.dest[0]], here = t.pos && [t.pos[1], t.pos[0]];
+  if (!map) {
+    $('map').hidden = false;
+    map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/bright', center: here || dest, zoom: 12 });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    map.on('dragstart', function () { moved = true; });
+    flag = new maplibregl.Marker({ color: '#0a0a0a' }).setLngLat(dest).addTo(map); flag.getElement().setAttribute('aria-label', T.dest);
+  }
+  if (!here) return;
+  if (!me) me = new maplibregl.Marker({ element: pin('me', T.me) }).setLngLat(here).addTo(map); else me.setLngLat(here);
+  // finché non si sposta la mappa a mano si vedono sempre tutti e due
+  if (!moved) map.fitBounds(new maplibregl.LngLatBounds(here, here).extend(dest), { padding: 60, maxZoom: 15, duration: 800 });
+}
+function load() {
+  clearTimeout(timer);
+  if (!token || document.hidden) return;
+  fetch(URL_ + '/rest/v1/rpc/live_get', { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY }, body: JSON.stringify({ p_token: token }) })
+    .then(function (r) { if (r.status === 400) return null; if (!r.ok) throw 0; return r.json(); })
+    .then(function (t) { if (!t) return end(); show(t); timer = setTimeout(load, 10000); })
+    .catch(function () { $('info').textContent = T.net; timer = setTimeout(load, 10000); });
+}
+document.addEventListener('visibilitychange', load);
+window.addEventListener('hashchange', function () { location.reload(); });
+/^[0-9a-f-]{36}$/.test(token) ? load() : end();
+</script>
+</body></html>
