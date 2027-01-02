@@ -92,6 +92,10 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{background:none;border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:16px}.chips button:hover{border-color:#777}.chips [aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#111;font-weight:700}
 .fg{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}.fg h3{margin:0;font:700 28px/1.1 Rajdhani,system-ui,sans-serif}
 .fg dl{margin:0;columns:2;column-gap:36px}.fg dl div{break-inside:avoid;padding-bottom:18px}.fg dt{font-weight:700}.fg dd{margin:2px 0 0;color:#b8b8b8;font-size:16px}
+/* la prossima versione */
+.soon{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}.soon h3{margin:0;font:700 28px/1.1 Rajdhani,system-ui,sans-serif}.soon p{margin:6px 0 0;color:#b8b8b8;font-size:16px}
+.soon dl{margin:0;columns:2;column-gap:36px}.soon dl div{break-inside:avoid;padding-bottom:18px}.soon dt{font-weight:700}.soon dd{margin:2px 0 0;color:#b8b8b8;font-size:16px}
+@media(max-width:800px){.soon{grid-template-columns:1fr;gap:14px}.soon dl{columns:1}}
 [hidden]{display:none!important}#none a{color:var(--fg)}
 .ov{position:absolute;left:10px;right:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:16px;padding:10px 12px}
 .ov.top{top:12px}.ov.bot{bottom:12px}
@@ -267,6 +271,13 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   </dl></div>
  </div>
  <p id="none" hidden>Non c'è ancora. <a href="mailto:hypersevengarage@gmail.com?subject=SlipStream%20-%20idea">Scrivici</a> cosa vorresti.</p>
+ <div class="soon"><div><h3>In arrivo</h3><p>Con la prossima versione.</p></div><dl>
+   <div><dt>Giro ad anello</dt><dd>Scegli quanti chilometri e da che parte: parti da casa e ci torni, su strade con più curve e senza autostrade.</dd></div>
+   <div><dt>Chi resta indietro</dt><dd>Nel giro di gruppo un avviso quando qualcuno che era con te si stacca di oltre due chilometri.</dd></div>
+   <div><dt>Radar della pioggia</dt><dd>Le piogge misurate dai radar in Italia e in gran parte d’Europa, sulla mappa. E un avviso se lungo la strada tira vento forte.</dd></div>
+   <div><dt>Autonomia</dt><dd>Dici quanti chilometri fai col pieno: se non bastano per arrivare, ti propone un distributore lungo la strada.</dd></div>
+   <div><dt>Buche</dt><dd>Si segnalano con un tocco o a voce, e chi passa dopo di te lo sa.</dd></div>
+  </dl></div>
 </div></section>
 
 <section id="gruppo"><div class="wrap split">
