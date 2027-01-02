@@ -92,10 +92,6 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{background:none;border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:16px}.chips button:hover{border-color:#777}.chips [aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#111;font-weight:700}
 .fg{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}.fg h3{margin:0;font:700 28px/1.1 Rajdhani,system-ui,sans-serif}
 .fg dl{margin:0;columns:2;column-gap:36px}.fg dl div{break-inside:avoid;padding-bottom:18px}.fg dt{font-weight:700}.fg dd{margin:2px 0 0;color:#b8b8b8;font-size:16px}
-/* la prossima versione */
-.soon{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}.soon h3{margin:0;font:700 28px/1.1 Rajdhani,system-ui,sans-serif}.soon p{margin:6px 0 0;color:#b8b8b8;font-size:16px}
-.soon dl{margin:0;columns:2;column-gap:36px}.soon dl div{break-inside:avoid;padding-bottom:18px}.soon dt{font-weight:700}.soon dd{margin:2px 0 0;color:#b8b8b8;font-size:16px}
-@media(max-width:800px){.soon{grid-template-columns:1fr;gap:14px}.soon dl{columns:1}}
 [hidden]{display:none!important}#none a{color:var(--fg)}
 .ov{position:absolute;left:10px;right:10px;background:rgba(18,18,18,.94);border:1px solid #2a2a2a;border-radius:16px;padding:10px 12px}
 .ov.top{top:12px}.ov.bot{bottom:12px}
@@ -173,10 +169,11 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
  <h2>Tutto quello che fa</h2>
  <p class="lead">Per la moto e per l'auto, su strada e in pista. Cerca quello che ti interessa.</p>
  <div class="find"><input type="search" id="q" placeholder="Per esempio: autovelox" aria-label="Cerca una funzione" autocomplete="off"><div class="chips" role="group" aria-label="Categoria"><button type="button" aria-pressed="true" data-f="">Tutte</button><button type="button" aria-pressed="false" data-f="Navigatore">Navigatore</button><button type="button" aria-pressed="false" data-f="Strade e circuiti">Strade e circuiti</button><button type="button" aria-pressed="false" data-f="Pista">Pista</button><button type="button" aria-pressed="false" data-f="Telemetria">Telemetria</button><button type="button" aria-pressed="false" data-f="Box e Garage">Box e Garage</button><button type="button" aria-pressed="false" data-f="Persone">Persone</button><button type="button" aria-pressed="false" data-f="Privacy">Privacy</button></div></div>
- <p class="muted" id="n" aria-live="polite">80 funzioni</p>
+ <p class="muted" id="n" aria-live="polite">86 funzioni</p>
  <div class="feats">
   <div class="fg" data-g="Navigatore"><h3>Navigatore</h3><dl>
-   <div><dt>Curve annunciate a voce</dt><dd>Il copilota dice tornanti e curve strette prima che arrivino, con verso e grado da 1 a 6.</dd></div>
+   <div><dt>Curve annunciate a voce</dt><dd>Il copilota dice tornanti e curve strette prima che arrivino, con verso e grado da 1 a 6. Sullo schermo il cartello della curva e le due dopo.</dd></div>
+   <div><dt>Giro ad anello</dt><dd>Scegli quanti chilometri e da che parte: parti da casa e ci torni, su strade con più curve e senza autostrade.</dd></div>
    <div><dt>Percorso con più curve</dt><dd>Passa dalle strade divertenti, anche se ci metti di più.</dd></div>
    <div><dt>Fino a 5 tappe e percorsi alternativi</dt><dd>Vedi quanto manca alla prossima tappa e all’arrivo. Eviti autostrade, pedaggi, traghetti o sterrati, e per i 50 cc niente autostrade.</dd></div>
    <div><dt>Traffico e strade chiuse</dt><dd>La stima tiene conto delle code e il percorso gira attorno alle chiusure segnalate.</dd></div>
@@ -185,6 +182,7 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
    <div><dt>Tutor con la velocità media</dt><dd>Ti avvisa 2 km prima e, mentre lo percorri, vedi quanto manca alla fine e la tua media.</dd></div>
    <div><dt>Altri avvisi, se li vuoi</dt><dd>Limite superato, passaggi a livello, curve prese troppo forte e fari di notte. Scegli quali sentire e quanto forte.</dd></div>
    <div><dt>Segnalazioni degli altri</dt><dd>Traffico, incidenti, lavori, controlli, oggetti sulla strada, ghiaccio e nebbia, confermati o smentiti da chi passa.</dd></div>
+   <div><dt>Buche</dt><dd>Si segnalano con un tocco o a voce, e chi passa dopo di te lo sa.</dd></div>
    <div><dt>Segnali a voce</dt><dd>Tieni premuto il tasto Segnala e di’ «incidente» o «polizia».</dd></div>
    <div><dt>Limiti di velocità e tachimetro</dt><dd>Il limite della strada accanto alla tua velocità.</dd></div>
    <div><dt>Corsie e indicazioni</dt><dd>Le corsie giuste per la prossima svolta, dove OpenStreetMap le conosce, e l’elenco di tutte le manovre.</dd></div>
@@ -193,12 +191,14 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
    <div><dt>Scrivi o detta la meta</dt><dd>«Portami a Milano senza pedaggi» e il percorso compare.</dd></div>
    <div><dt>Navigazione senza rete</dt><dd>Scarichi una zona fino a 500 km di raggio: ci cerchi e calcoli i percorsi anche senza campo, in tutta l’Unione europea e in Svizzera.</dd></div>
    <div><dt>Distributori e colonnine</dt><dd>I prezzi dei carburanti vicini in Italia e le colonnine di tutta l’Unione europea.</dd></div>
+   <div><dt>Autonomia</dt><dd>Dici quanti chilometri fai col pieno: se non bastano per arrivare, ti propone un distributore lungo la strada.</dd></div>
    <div><dt>Soste senza fermare la guida</dt><dd>In viaggio cerchi lungo il percorso distributori, ristoranti, hotel, bagni, parcheggi, campeggi e panorami, e li aggiungi come tappa.</dd></div>
    <div><dt>Quando partire</dt><dd>Dici a che ora vuoi arrivare e l’app ti avvisa quando è il momento.</dd></div>
    <div><dt>A piedi e in bici</dt><dd>Scegli come andare prima di partire.</dd></div>
    <div><dt>Vista satellite</dt><dd>Si accende dal menu Altro della mappa.</dd></div>
    <div><dt>Percorsi da Google Maps e GPX</dt><dd>Apri un link o un file, lo segui e condividi il tuo.</dd></div>
    <div><dt>Meteo lungo la strada</dt><dd>Prima di partire vedi che tempo trovi nei punti del percorso, all’ora in cui ci passi. Mentre guidi ti avvisa se sta per piovere.</dd></div>
+   <div><dt>Radar della pioggia</dt><dd>Le piogge misurate dai radar in Italia e in gran parte d’Europa, sulla mappa. E un avviso se lungo la strada tira vento forte.</dd></div>
    <div><dt>La tua moto sulla mappa</dt><dd>Al posto della freccia scegli moto, scooter, auto o furgone, in 9 colori.</dd></div>
    <div><dt>Musica mentre guidi</dt><dd>Brano, pausa e avanti senza uscire dalla mappa. Su iPhone con Apple Music.</dd></div>
    <div><dt>Android Auto</dt><dd>Mappa, ricerca, tappe e avvisi del gruppo sullo schermo dell’auto.</dd></div>
@@ -223,6 +223,7 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
    <div><dt>GPS esterno</dt><dd>RaceBox e ricevitori Bluetooth, per tempi più precisi.</dd></div>
    <div><dt>Battito dallo smartwatch</dt><dd>In diretta dagli orologi che lo trasmettono via Bluetooth, a fine sessione da Salute o Health Connect.</dd></div>
    <div><dt>Lettore OBD e sensori</dt><dd>Giri motore, gas, temperatura e le schede costruite da te.</dd></div>
+   <div><dt>Errori della centralina</dt><dd>Con un lettore OBD leggi i codici, spiegati in parole semplici, e li cancelli.</dd></div>
    <div><dt>Esporti i dati</dt><dd>CSV, VBO, NMEA e la tabella dei giri per Excel.</dd></div>
   </dl></div>
   <div class="fg" data-g="Telemetria"><h3>Telemetria</h3><dl>
@@ -247,6 +248,7 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   </dl></div>
   <div class="fg" data-g="Persone"><h3>Persone</h3><dl>
    <div><dt>Giro di gruppo</dt><dd>Tutti sulla stessa mappa, con nome e velocità. Chi lo crea sceglie chi apre e chi chiude.</dd></div>
+   <div><dt>Chi resta indietro</dt><dd>Nel giro di gruppo un avviso quando qualcuno che era con te si stacca di oltre due chilometri.</dd></div>
    <div><dt>Viaggio dal vivo</dt><dd>Mandi un link e chi ti aspetta vede dove sei e a che ora arrivi, anche senza l’app. Si spegne da solo all’arrivo.</dd></div>
    <div><dt>Cerchia e SOS</dt><dd>Scegli gli amici di cui ti fidi: ricevono i tuoi SOS con la posizione, gli incidenti che il telefono riconosce, gli arrivi a casa o al lavoro e la batteria scarica.</dd></div>
    <div><dt>Ultimi 7 giorni e resoconto di guida</dt><dd>Se vuoi, la tua cerchia vede dove sei stato e il punteggio della settimana.</dd></div>
@@ -271,13 +273,6 @@ html:not(.js) .lapbar,html:not(.js) .read,html:not(.js) #chart,html:not(.js) #po
   </dl></div>
  </div>
  <p id="none" hidden>Non c'è ancora. <a href="mailto:hypersevengarage@gmail.com?subject=SlipStream%20-%20idea">Scrivici</a> cosa vorresti.</p>
- <div class="soon"><div><h3>In arrivo</h3><p>Con la prossima versione.</p></div><dl>
-   <div><dt>Giro ad anello</dt><dd>Scegli quanti chilometri e da che parte: parti da casa e ci torni, su strade con più curve e senza autostrade.</dd></div>
-   <div><dt>Chi resta indietro</dt><dd>Nel giro di gruppo un avviso quando qualcuno che era con te si stacca di oltre due chilometri.</dd></div>
-   <div><dt>Radar della pioggia</dt><dd>Le piogge misurate dai radar in Italia e in gran parte d’Europa, sulla mappa. E un avviso se lungo la strada tira vento forte.</dd></div>
-   <div><dt>Autonomia</dt><dd>Dici quanti chilometri fai col pieno: se non bastano per arrivare, ti propone un distributore lungo la strada.</dd></div>
-   <div><dt>Buche</dt><dd>Si segnalano con un tocco o a voce, e chi passa dopo di te lo sa.</dd></div>
-  </dl></div>
 </div></section>
 
 <section id="gruppo"><div class="wrap split">
